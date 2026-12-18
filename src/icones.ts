@@ -30,6 +30,7 @@ export const COR_MARCA_APP: Record<MutualAppId, string> = {
   cartao: "#1f6f36",
   carta: "#1f6f36",
   comunicacao: "#94249d",
+  rh: "#735a48",
 };
 
 export const GLIFOS_APPS: Record<MutualAppId, readonly FormaGlifo[]> = {
@@ -99,6 +100,12 @@ export const GLIFOS_APPS: Record<MutualAppId, readonly FormaGlifo[]> = {
     },
     { t: "traco", d: "M8 14.75l1 3.75", papel: "s" },
     { t: "traco", d: "M17.75 9.5a3.5 3.5 0 0 1 0 5", papel: "r" },
+  ],
+  // Recursos Humanos: a clipboard with a tick (tasks are the core of the app).
+  rh: [
+    { t: "traco", d: "M8 5.5h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" },
+    { t: "cheio", d: "M10 4.5h4a1 1 0 0 1 1 1V7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z" },
+    { t: "traco", d: "M9.5 13l1.75 1.75 3.25-3.25", papel: "r" },
   ],
   cartao: [
     { t: "traco", d: "M6.5 6.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z" },

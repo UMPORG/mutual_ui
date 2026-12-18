@@ -6,6 +6,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o 
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-18
+
+### Adicionado
+
+- A aplicação Recursos Humanos (`rh`, em `/rh`), para as equipas e os gestores de recursos humanos da UMP e das associações: tarefas e projetos do dia a dia, férias e equipamentos informáticos da equipa. Aparece no lançador a quem tem acesso, com cor própria (sépia) e um glifo de prancheta com um visto; ícones e favicons incluídos.
+
 ## [0.25.2] - 2026-11-26
 
 ### Corrigido

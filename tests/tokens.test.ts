@@ -44,7 +44,7 @@ function declaracoes(seletor: RegExp): Record<string, string> {
 
 const raiz = declaracoes(/^:root$/);
 const escuroRaiz = declaracoes(/^\.dark$/);
-const APPS = ["portal", "backoffice", "eventos", "simplex", "qr", "saude", "dns", "monitor", "assistente", "protocolos", "comunicacao"];
+const APPS = ["portal", "backoffice", "eventos", "simplex", "qr", "saude", "dns", "monitor", "assistente", "protocolos", "comunicacao", "rh"];
 const pct = (t: Record<string, string>, k: string) => parseFloat(t[k]!) / 100;
 
 function tema(app: string, escuro: boolean): Record<string, string> {
@@ -103,9 +103,12 @@ test("the frame is 9% of the app colour, the content layer neutral", () => {
   }
 });
 
-test("the app colours stay apart: ≥ 30° of OKLCH hue in light, ≥ 28° in dark (DNS is the slate)", () => {
+/** Low-chroma apps sit outside the hue rule: DNS the slate (cool), Recursos Humanos the sepia (warm). */
+const POUCO_CROMA = ["dns", "rh"];
+
+test("the app colours stay apart: ≥ 30° of OKLCH hue in light, ≥ 28° in dark (DNS and RH are low chroma)", () => {
   for (const escuro of [false, true]) {
-    const lista = APPS.filter((a) => a !== "dns").map((a) => [a, matiz(tema(a, escuro)["--app-accent"]!)] as const);
+    const lista = APPS.filter((a) => !POUCO_CROMA.includes(a)).map((a) => [a, matiz(tema(a, escuro)["--app-accent"]!)] as const);
     for (let i = 0; i < lista.length; i++)
       for (let j = i + 1; j < lista.length; j++) {
         const d = Math.abs(lista[i]![1] - lista[j]![1]);

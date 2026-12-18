@@ -23,6 +23,7 @@ a demonstração, que é também o ambiente de ensaio (não há staging separado
 | `/protocolos` | Protocolos | `basePath: "/protocolos"` |
 | `/assistente` | Assistente | `basePath: "/assistente"` |
 | `/comunicacao` | Comunicação | `basePath: "/comunicacao"` |
+| `/rh` | Recursos Humanos | `basePath: "/rh"` |
 | `/carta` | Carta Social Mutualista | pública, sem login; também no domínio próprio |
 | `/api` | Cérebro | `/api/v1/*`, `/api/auth/*` — sem remover o prefixo |
 

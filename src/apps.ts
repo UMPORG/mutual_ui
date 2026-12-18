@@ -1,6 +1,6 @@
 /** App names and descriptions. Addresses are NOT here: paths are `CAMINHOS`, the Cartão's host `urlCartao` (sso.ts). */
 
-export type MutualAppId = "portal" | "backoffice" | "eventos" | "simplex" | "qr" | "saude" | "dns" | "assistente" | "protocolos" | "monitor" | "cartao" | "carta" | "comunicacao";
+export type MutualAppId = "portal" | "backoffice" | "eventos" | "simplex" | "qr" | "saude" | "dns" | "assistente" | "protocolos" | "monitor" | "cartao" | "carta" | "comunicacao" | "rh";
 /** Apps under the shared host; the Cartão Digital has its own. */
 export type AppNoEndereco = Exclude<MutualAppId, "cartao">;
 
@@ -97,6 +97,14 @@ export const MUTUAL_APPS: readonly MutualApp[] = [
     descricao: "Notícias do setor recolhidas de sites e feeds, filtradas com IA, e os resumos semanais para os artigos.",
     publico: "Gabinete de comunicação da UMP",
     palavrasChave: ["notícias", "imprensa", "redes sociais", "artigos", "rss", "comunicação"],
+    publica: false,
+  },
+  {
+    id: "rh",
+    nome: "Recursos Humanos",
+    descricao: "Tarefas e projetos do dia a dia, férias e equipamentos informáticos da equipa.",
+    publico: "Equipas e gestores de recursos humanos da UMP e das associações",
+    palavrasChave: ["tarefas", "projetos", "férias", "mapa de férias", "ausências", "equipamentos", "inventário", "colaboradores", "recursos humanos"],
     publica: false,
   },
   {

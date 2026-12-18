@@ -30,7 +30,7 @@ testes em `tests/tokens.test.ts`. Classes e movimento: [superficies.md](superfic
 ## Cores de aplicação (`--app-accent`, `--app-marca`)
 
 Matiz OKLCH: `tests/tokens.test.ts` falha se dois apps ficarem a menos de 30° no claro (28° no
-escuro); hoje os pares mais próximos (Backoffice / Eventos / Comunicação / Saúde) estão a 30,1° / 28,9°: um tom novo exige mexer nos vizinhos. O Servidores e DNS é a ardósia (pouco croma).
+escuro); hoje os pares mais próximos (Backoffice / Eventos / Comunicação / Saúde) estão a 30,1° / 28,9°: um tom novo exige mexer nos vizinhos. O Servidores e DNS (ardósia) e os Recursos Humanos (sépia) têm pouco croma e ficam fora desta regra.
 
 | App | Claro (azulejo e acento) | Escuro | Matiz |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ escuro); hoje os pares mais próximos (Backoffice / Eventos / Comunicação / Sa
 | Validador QR | `#0e7490` | `#7fd3e6` | 223° |
 | Saúde | `#b8166e` framboesa | `#f89dc5` | 355° |
 | Servidores e DNS | `#475569` ardósia | `#cbd5e1` | — |
+| Recursos Humanos | `#735a48` sépia | `#d6bda8` | — |
 | Monitorização | `#6b7500` oliva | `#d9dc6a` | 116° |
 | Assistente | `#0b7a72` verde-água | `#72dfcf` | 187° |
 | Protocolos | `#b93a2e` tijolo | `#fca99f` | 29° |

@@ -171,7 +171,7 @@
 /* App identity: OKLCH hues at least 30° apart in light / 28° in dark (tests/tokens.test.ts):
      Saúde 355 · Protocolos 29 · Simplex 69 · Monitorização 116 · Portal 149 ·
      Assistente 187 · Validador QR 223 · Backoffice 264 · Eventos 294 · Comunicação 325,
-     Servidores e DNS = slate (low chroma).
+     Servidores e DNS = slate, Recursos Humanos = sepia (low chroma, outside the hue rule).
   --app-accent ≥ 5.0:1 on white (light) / the light tone on dark; --app-marca = the tile behind the white glyph (light accent in both themes, ≥ 5.0:1 with white). */
 [data-app="backoffice"] { --app-accent: #1d4ed8; --app-accent-soft: #eef4ff; --app-accent-on-ink: #93b4fb; }
 [data-app="eventos"]    { --app-accent: #6c29cd; --app-accent-soft: #f3eefd; --app-accent-on-ink: #c0aeff; }
@@ -183,6 +183,7 @@
 [data-app="assistente"] { --app-accent: #0b7a72; --app-accent-soft: #e7f6f4; --app-accent-on-ink: #72dfcf; }
 [data-app="protocolos"] { --app-accent: #b93a2e; --app-accent-soft: #fdf0ee; --app-accent-on-ink: #fca99f; }
 [data-app="comunicacao"] { --app-accent: #94249d; --app-accent-soft: #fbeffb; --app-accent-on-ink: #e4a2ec; }
+[data-app="rh"]         { --app-accent: #735a48; --app-accent-soft: #f7f2ee; --app-accent-on-ink: #d6bda8; }
 [data-app="portal"],
 [data-app="carta"],
 [data-app="cartao"]     { --app-accent: var(--brand); }
@@ -197,6 +198,7 @@
 .dark[data-app="assistente"], .dark [data-app="assistente"] { --app-accent: #72dfcf; --app-accent-soft: #0f2e2b; }
 .dark[data-app="protocolos"], .dark [data-app="protocolos"] { --app-accent: #fca99f; --app-accent-soft: #3a1712; }
 .dark[data-app="comunicacao"], .dark [data-app="comunicacao"] { --app-accent: #e4a2ec; --app-accent-soft: #2e1733; }
+.dark[data-app="rh"],         .dark [data-app="rh"]         { --app-accent: #d6bda8; --app-accent-soft: #2e251e; }
 
 /* The tile colour: the light accent in both themes (white glyph ≥ 5.0:1). */
 :root { --app-marca: var(--brand); }
@@ -210,6 +212,7 @@
 [data-app="assistente"] { --app-marca: #0b7a72; }
 [data-app="protocolos"] { --app-marca: #b93a2e; }
 [data-app="comunicacao"] { --app-marca: #94249d; }
+[data-app="rh"]         { --app-marca: #735a48; }
 [data-app="portal"],
 [data-app="carta"],
 [data-app="cartao"]     { --app-marca: #1f6f36; }

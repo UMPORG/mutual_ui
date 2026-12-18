@@ -16,6 +16,8 @@ test("appsDisponiveis lists every app of MUTUAL_APPS the profile opens (new apps
   assert.ok(appsDisponiveis(todas).includes("monitor"));
   assert.ok(appsDisponiveis(todas).includes("comunicacao"));
   assert.ok(!appsDisponiveis(null).includes("comunicacao"), "Comunicação is not public");
+  assert.ok(appsDisponiveis(todas).includes("rh"));
+  assert.ok(!appsDisponiveis(null).includes("rh"), "Recursos Humanos is not public");
 });
 
 test("appsDisponiveis without data still offers the Portal and the public Carta Social Mutualista", () => {

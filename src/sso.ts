@@ -15,6 +15,7 @@ export const CAMINHOS = {
   monitor: "/monitor",
   carta: "/carta",
   comunicacao: "/comunicacao",
+  rh: "/rh",
   ajuda: "/ajuda",
   api: "/api",
 } as const satisfies Record<AppNoEndereco | "ajuda" | "api", string>;
