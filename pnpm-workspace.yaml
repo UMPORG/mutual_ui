@@ -4,3 +4,4 @@ minimumReleaseAgeExclude:
   - react@19.3.1
 overrides:
   ws: '>=8.23.1'
+  "semver@>=7.0.0 <7.8.6": ">=7.8.6 <8"
