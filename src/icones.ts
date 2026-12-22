@@ -9,7 +9,7 @@ import type { MutualAppId } from "./apps";
 
 export type PapelGlifo = "p" | "r" | "s" | "k";
 export type FormaGlifo =
-  | { t: "traco"; d: string; papel?: PapelGlifo }
+  | { t: "traco"; d: string; papel?: PapelGlifo; /** Stroke width when 2 is too heavy. */ w?: number }
   | { t: "cheio"; d: string; papel?: PapelGlifo }
   | { t: "circulo"; x: number; y: number; r: number; traco?: boolean; papel?: PapelGlifo };
 
@@ -18,18 +18,18 @@ export const BASE_ICONE = "M7 0H21.5A2.5 2.5 0 0 1 24 2.5V17A7 7 0 0 1 17 24H2.5
 /** The tile colour of each app (= `--app-marca` in css/tokens.css; tests/icones.test.ts keeps them equal). */
 export const COR_MARCA_APP: Record<MutualAppId, string> = {
   portal: "#1f6f36",
-  backoffice: "#1d4ed8",
-  eventos: "#6c29cd",
-  simplex: "#9c6100",
-  saude: "#b8166e",
-  qr: "#0e7490",
+  backoffice: "#1e4fa8",
+  eventos: "#7430b8",
+  simplex: "#8f6700",
+  saude: "#15803d",
+  qr: "#4a6785",
   dns: "#475569",
-  assistente: "#0b7a72",
-  protocolos: "#b93a2e",
+  assistente: "#00797a",
+  protocolos: "#b84a00",
   monitor: "#6b7500",
   cartao: "#1f6f36",
-  carta: "#1f6f36",
-  comunicacao: "#94249d",
+  carta: "#14532d",
+  comunicacao: "#c9313f",
   rh: "#735a48",
 };
 
@@ -79,9 +79,13 @@ export const GLIFOS_APPS: Record<MutualAppId, readonly FormaGlifo[]> = {
     { t: "traco", d: "M12 7.75V5.75", papel: "r" },
     { t: "circulo", x: 12, y: 4.5, r: 1.35, papel: "r" },
   ],
+  // Protocolos: a handshake (lucide `handshake`, ISC), scaled by 0.7 into the live area.
   protocolos: [
-    { t: "circulo", x: 9.25, y: 12, r: 4.5, traco: true },
-    { t: "circulo", x: 14.75, y: 12, r: 4.5, traco: true, papel: "r" },
+    { t: "traco", d: "M11.3 15.5l1.4 1.4a.7 .7 0 1 0 2.1-2.1", w: 1.6 },
+    { t: "traco", d: "M13.4 13.4l1.75 1.75a.7 .7 0 1 0 2.1-2.1l-2.716-2.716a2.1 2.1 0 0 0-2.968 0l-.616.616a.7 .7 0 1 1-2.1-2.1l1.967-1.967a4.053 4.053 0 0 1 4.942-.609l.329.196a1.4 1.4 0 0 0 .994.175L18.3 6.4", w: 1.6 },
+    { t: "traco", d: "M18.3 5.7l.7 7.7h-1.4", w: 1.6 },
+    { t: "traco", d: "M5.7 5.7L5 13.4l4.55 4.55a.7 .7 0 1 0 2.1-2.1", w: 1.6 },
+    { t: "traco", d: "M5.7 6.4h5.6", w: 1.6 },
   ],
   monitor: [
     { t: "traco", d: "M4.75 13h2.75l2-5 3.5 9 2-5.5h1" },
@@ -129,7 +133,7 @@ export function svgIconeApp(app: MutualAppId, { mascaravel = false }: { mascarav
           : `<circle cx="${f.x}" cy="${f.y}" r="${f.r}" fill="${c}"${o}/>`;
       }
       return f.t === "traco"
-        ? `<path d="${f.d}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${o}/>`
+        ? `<path d="${f.d}" fill="none" stroke="${c}" stroke-width="${f.w ?? 2}" stroke-linecap="round" stroke-linejoin="round"${o}/>`
         : `<path d="${f.d}" fill="${c}"${o}/>`;
     })
     .join("");

@@ -6,7 +6,9 @@ import { cx } from "./cx";
 function Forma({ f }: { f: FormaGlifo }) {
   const papel = `m-ic-${f.papel ?? "p"}`;
   if (f.t === "circulo") return <circle cx={f.x} cy={f.y} r={f.r} className={cx(papel, f.traco ? "m-ic-traco" : "m-ic-cheio")} />;
-  return <path d={f.d} className={cx(papel, f.t === "traco" ? "m-ic-traco" : "m-ic-cheio")} />;
+  if (f.t === "cheio") return <path d={f.d} className={cx(papel, "m-ic-cheio")} />;
+  // Inline style: the CSS width (2) would beat the presentation attribute.
+  return <path d={f.d} className={cx(papel, "m-ic-traco")} style={f.w === undefined ? undefined : { strokeWidth: f.w }} />;
 }
 
 /** App icon: the «folha» base in the app colour (`--app-marca`) with its white glyph. Decorative unless `titulo` is given (`true` = the app's name). Colours in css/icones.css (forced colours: monochrome). */
@@ -78,6 +80,8 @@ export function GlifoApp({
             {furos.map((f, i) =>
               f.t === "circulo" ? (
                 <circle key={i} cx={f.x} cy={f.y} r={f.r} fill="#000" />
+              ) : f.t === "traco" ? (
+                <path key={i} d={f.d} fill="none" stroke="#000" strokeWidth={f.w ?? 2} strokeLinecap="round" strokeLinejoin="round" />
               ) : (
                 <path key={i} d={f.d} fill="#000" />
               ),

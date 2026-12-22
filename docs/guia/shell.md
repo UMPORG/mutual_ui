@@ -22,6 +22,16 @@ Top bar (☰, tile + platform name (default «UMP») + app name, search, Ajuda a
 navigation (grouped destinations only) → one neutral content layer (`--camada`, 8px corners). Below
 64rem: top bar + drawer (Ajuda, Acessibilidade and the account at its end).
 
+Colours: the top bar is the solid app colour with white text (`--barra-*`, inverted tile and avatar); the
+navigation, drawer and frame around the content are its light tint (`--moldura*`). Bar rules are scoped to
+`.m-app-barra`; popovers opened from it stay neutral cards. `barraExtra` sits on the colour: give it its own
+surface and text colour, or let it inherit the bar's white.
+
+Portal (`app="portal"`): petrol gradient bar (the same in light and dark), the «Portal Mutual» logo as the
+identity link (other apps keep tile + platform and app name), «Assistente», «Ajuda» and «Acessibilidade» in
+capitals without icons from 48rem (icons only below), and a plain page (`--moldura` = `--camada`). When the
+controls do not fit (large text) the bar wraps to a second line.
+
 Props: `app`, `caminhoAtual` (`usePathname()`), `LinkComponent`, `disponiveis`, `conta` (`{ nome,
 perfil, organizacao, variasOrganizacoes, onTerminarSessao, aTerminar, extra }` → avatar menu with
 «Mudar de organização» and «Terminar sessão»), `navegacao` (`GrupoNavApp[]`: `{ titulo?, itens: { href,
@@ -53,8 +63,8 @@ itself as a prop: the React Compiler rejects it).
   conversa») is the brand-green primary button (`buttonClasses()` / `m-btn m-btn-primary`) in
   `PageHeader actions`, only on the pages where it applies; it wraps under the title on phones.
 - Exactly ONE current entry (`hrefAtualDoMenu`): the longest matching href, or the entry the app marks
-  `ativo: true` (then nothing is inferred). Current = 20% pill (24% dark), bold, icon in the app colour;
-  hover = 14%, normal weight.
+  `ativo: true` (then nothing is inferred). Current = 28% pill (50% dark), bold, icon in the app colour (white in dark);
+  hover = 21% (36%), normal weight.
 - Sub-pages are tabs on the page: `<Separadores rotulo itens caminhoAtual LinkComponent/>` in
   `PageHeader separadores` — never a second menu level.
 - Links to another MUTU@L app are `externo` (↗).
@@ -67,8 +77,9 @@ Paths given to `router.push` are relative to the app's basePath; `action` (absol
 submit before the page is interactive.
 
 `.m-procura` is the neutral input surface (`--procura-fundo`: white light, `#1c1c1c` dark — the form
-fields' surface) with a 1px `--procura-borda` (≥ 3:1 on every tinted bar and its hover), muted
-placeholder and icon, darker border on hover, ring on focus. Alto contraste: white, 2px black border.
+fields' surface) with a 1px border (in the bar `--barra-procura-borda`, ≥ 3:1 on every app colour; below the
+bar on phones `--procura-borda`), muted placeholder and icon, thicker edge on hover, ring on focus. Alto
+contraste: white, 2px black border.
 Never tinted with the app colour.
 
 ## Launcher and app icons
@@ -79,8 +90,8 @@ Never tinted with the app colour.
 - `LancadorApps` (inside `AppShell`): round nine-dot button (tooltip «Aplicações»), grid of 3
   columns of icon + name, only `disponiveis` (Portal first, Cartão never), current app with a tick +
   «(está aqui)». Keyboard: focus on the current app, arrows, Home/End, Enter, Esc back to the button.
-- `IconeApp({ app, tamanho?, titulo? })`: the «folha» base in `--app-marca` with a white glyph — used in
-  the top bar, launcher, Portal tiles, lists of apps, favicons. Never a Lucide icon on a coloured square.
+- `IconeApp({ app, tamanho?, titulo? })`: the «folha» base in `--app-marca` with a white glyph (inverted
+  in the top bar: white base, glyph in the app colour) — used in the top bar, launcher, Portal tiles, lists of apps, favicons. Never a Lucide icon on a coloured square.
   Favicons: [pacote.md](pacote.md#favicons-and-home-screen-icons).
 - `GlifoApp({ app, tamanho?, titulo? })`: the same glyph WITHOUT the base, in `currentColor` (follows
   light, dark, Alto contraste and forced colours). For buttons and titles that name an app — the top-bar

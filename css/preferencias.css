@@ -130,6 +130,16 @@ html.contraste [data-app] {
   --moldura-selecao-foreground: #ffffff;
   --app-icone-ativo: #ffffff;
   --app-marca: #000000;
+  /* Top bar: white with black text; tile and avatar black with white. */
+  --barra-cor: #ffffff;
+  --barra-fundo: #ffffff;
+  --barra-foreground: #000000;
+  --barra-muted-foreground: #000000;
+  --barra-hover: #e6e6e6;
+  --barra-anel: #000000;
+  --barra-procura-borda: #000000;
+  --barra-azulejo: #000000;
+  --barra-azulejo-glifo: #ffffff;
   --camada: #ffffff;
   --sidebar: #000000;
   --sidebar-foreground: #ffffff;

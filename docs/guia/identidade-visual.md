@@ -19,70 +19,84 @@ testes em `tests/tokens.test.ts`. Classes e movimento: [superficies.md](superfic
    `destructive` + variantes `-soft`). Nunca classes de paleta crua para
    estado. Estado = ícone + palavras, nunca só cor.
 5. **Moldura com a cor da app — shell G** (decisão do dono: estrutura do
-   Google Workspace + camadas do Fluent). A barra de topo e a navegação
-   partilham uma superfície cinzenta com **9 %** da cor da app (`--moldura`);
-   o conteúdo assenta numa **só camada neutra** elevada (`--camada`, cantos
-   de 8 px). Os cinzentos do conteúdo são neutros puros (`r = g = b`), nos
+   Google Workspace + camadas do Fluent). A barra de topo tem a cor cheia da
+   app, com texto branco; o menu lateral e a moldura do conteúdo têm a mesma
+   cor esbatida (`--moldura`); o conteúdo assenta numa **só camada neutra**
+   elevada (`--camada`, cantos de 8 px). Os cinzentos do conteúdo são neutros puros (`r = g = b`), nos
    dois temas.
 6. **Rótulos sem abreviaturas**, texto base 16 px, alvos ≥ 44 px (48 px nos
    fluxos principais), WCAG AA em todos os pares; Alto contraste 7:1.
 
 ## Cores de aplicação (`--app-accent`, `--app-marca`)
 
-Matiz OKLCH: `tests/tokens.test.ts` falha se dois apps ficarem a menos de 30° no claro (28° no
-escuro); hoje os pares mais próximos (Backoffice / Eventos / Comunicação / Saúde) estão a 30,1° / 28,9°: um tom novo exige mexer nos vizinhos. O Servidores e DNS (ardósia) e os Recursos Humanos (sépia) têm pouco croma e ficam fora desta regra.
+Cores aprovadas pelo dono. `tests/tokens.test.ts` falha se duas apps ficarem a
+menos de 5 em ΔE OKLab ×100 (conta a claridade, não só o matiz), no claro e no
+escuro. Os pares mais próximos: Portal / Saúde 5,2 (claro) e Rec. Humanos /
+Simplex 5,4 (escuro). No escuro, a Carta Social mantém o verde da marca, igual
+ao Portal.
 
-| App | Claro (azulejo e acento) | Escuro | Matiz |
-| --- | --- | --- | --- |
-| Portal, Carta Social Mutualista, Cartão Digital | marca `#1f6f36` | `#7cc97a` | 149° |
-| Backoffice | `#1d4ed8` | `#93b4fb` | 264° |
-| Eventos | `#6c29cd` violeta | `#c0aeff` | 294° |
-| Comunicação | `#94249d` ameixa | `#e4a2ec` | 325° |
-| Simplex | `#9c6100` ocre | `#f2bf5e` | 69° |
-| Validador QR | `#0e7490` | `#7fd3e6` | 223° |
-| Saúde | `#b8166e` framboesa | `#f89dc5` | 355° |
-| Servidores e DNS | `#475569` ardósia | `#cbd5e1` | — |
-| Recursos Humanos | `#735a48` sépia | `#d6bda8` | — |
-| Monitorização | `#6b7500` oliva | `#d9dc6a` | 116° |
-| Assistente | `#0b7a72` verde-água | `#72dfcf` | 187° |
-| Protocolos | `#b93a2e` tijolo | `#fca99f` | 29° |
+| App | Claro (barra, azulejo e acento) | Escuro |
+| --- | --- | --- |
+| Portal, Cartão Digital | marca `#1f6f36` | `#7cc97a` |
+| Carta Social Mutualista | `#14532d` verde escuro | `#7cc97a` |
+| Backoffice | `#1e4fa8` azul | `#99beff` |
+| Eventos | `#7430b8` roxo | `#d1b4ff` |
+| Comunicação | `#c9313f` vermelho coral | `#ffa09e` |
+| Simplex | `#8f6700` ocre | `#e1bf80` |
+| Validador QR | `#4a6785` cinzento-azulado | `#abc0d7` |
+| Saúde | `#15803d` verde | `#89e29d` |
+| Servidores e DNS | `#475569` ardósia | `#cbd5e1` |
+| Recursos Humanos | `#735a48` sépia | `#d6bda8` |
+| Monitorização | `#6b7500` oliva | `#d9dc6a` |
+| Assistente | `#00797a` turquesa | `#8cd3d3` |
+| Protocolos | `#b84a00` laranja | `#ffb595` |
 
-Todas as cores claras têm ≥ 5,0:1 sobre branco (servem de texto e do
-azulejo com glifo branco). O verde-água do Assistente fica perto do perfil
-«Associação» (`#0f766e`); as apps mostram o nome do perfil, não o crachá.
+Todas as cores claras têm ≥ 5,0:1 sobre branco. O turquesa do Assistente fica
+perto do perfil «Associação» (`#0f766e`) e o verde da Saúde é o de
+`--success`; as apps mostram o nome do perfil, não o crachá, e os estados têm
+sempre ícone e palavras.
 
 ## Moldura (shell G)
 
-Barra de topo e navegação numa só superfície: `color-mix(in srgb, <cor da
-app> 9 %, #f2f2f2)` no claro e `… 9 %, #1a1a1a` no escuro (a cor da app no
-escuro é a clara). Item atual: pílula com 20 % (24 % no escuro), texto a
-negrito e ícone na cor da app. Passar o ponteiro: 14 %. Conteúdo: `--camada`
-branca (claro) ou `#141414` (escuro), cantos de 8 px, sombra suave. A procura
-é um campo neutro com borda (`--procura-fundo`, `--procura-borda`), nunca
-tingido.
+**Barra de topo** (`--barra-*`): a cor da app (`--app-marca`), igual no claro e
+no escuro, com texto e ícones brancos; passar o ponteiro ou abrir escurece
+(preto a 22 %); anel de foco branco. O azulejo e o avatar ficam invertidos
+(fundo branco, desenho na cor da app). A procura é um campo neutro
+(`--procura-fundo`) com borda clara. Os painéis abertos na barra são cartões
+neutros.
+
+**Portal** (`[data-app="portal"]`): barra com gradiente petróleo, igual no claro e
+no escuro (`#2a4148` 0 %, `#2e4950` 25 %, `#325259` 50 %, `#385c63` 75 %,
+`#40686e` 100 %; texto branco ≥ 6,1:1), com o logótipo «Portal Mutual» em vez
+do azulejo e do nome. É a única exceção em que «MUTUAL» fica visível (decisão do
+dono). A página é lisa: `--moldura` igual a `--camada`, hover e página atual
+neutros. O azulejo, o favicon e o mosaico do Portal não mudam.
+
+**Menu lateral e moldura do conteúdo** (`--moldura*`): cor da app a 14 % sobre
+branco (hover 21 %, página atual 28 %); no escuro, 22 % sobre `#141414` (36 % e
+50 %, proposta por aprovar). Página atual a negrito, ícone na cor da app (branco
+no escuro). Conteúdo: `--camada` branca ou `#141414`, cantos de 8 px, sombra
+suave.
 
 Medido em todas as apps, claro e escuro (`tests/tokens.test.ts`):
 
 | Par | Mínimo exigido | Pior caso medido |
 | --- | --- | --- |
-| Texto sobre a moldura, a pílula e o hover | 7:1 | 8,5:1 (Monitorização escuro) |
-| Texto suave e títulos dos grupos | 4,5:1 | 5,2:1 (Monitorização escuro) |
-| Anel de foco sobre a moldura e a pílula | 3:1 | 3,96:1 (Eventos claro) |
-| Borda da procura sobre a moldura e o hover | 3:1 | 3,5:1 (Eventos claro), 3,6:1 (Monitorização escuro) |
-| Texto, sugestão e lupa no campo da procura | 7:1 / 4,5:1 | campo branco / `#1c1c1c`, como os campos dos formulários |
-| Ícone da página atual (cor da app) sobre a pílula | 3:1 | 3,5:1 (Monitorização claro) |
-| Glifo branco no azulejo | 4,5:1 | 5,0:1 (Monitorização) |
-| Traço do separador atual sobre a camada | 3:1 | 5,0:1 |
-| Contador e iniciais do avatar | 4,5:1 | 16,9:1 |
+| Texto branco na barra · com hover | 4,5:1 | 5,0:1 · 7,3:1 (Saúde) |
+| Borda da procura sobre a barra | 3:1 | 3,4:1 (Saúde escuro) |
+| Texto sobre o menu, o hover e a página atual | 7:1 | 9,3:1 (Monitorização escuro) |
+| Texto suave e títulos dos grupos | 4,5:1 | 5,1:1 (Carta Social claro) |
+| Anel de foco sobre o menu | 3:1 | 3,8:1 (Carta Social claro) |
+| Ícone da página atual | 3:1 | 3,3:1 (Saúde claro) |
 
 Também medidos, nos dois temas: texto e texto suave ≥ 7:1 sobre fundo,
 cartão, `muted` e `secondary`; estados, marca e pares `-soft` ≥ 4,5:1;
 `--input` (bordas dos campos) e `--ring` ≥ 3:1.
 
-A moldura contra a camada é informativa (1,2–1,3:1): a separação faz-se pelo
-canto e pela sombra. Em Alto contraste tudo fica preto sobre branco: moldura
-branca, item atual preto com texto branco, camada com contorno de 2 px,
-`[data-app]` e `[data-role]` aninhados também a preto.
+Em Alto contraste tudo fica preto sobre branco (barra ≥ 7:1): barra branca com
+texto preto e traço por baixo, azulejo preto, menu branco, item atual preto com
+texto branco, camada com contorno de 2 px, `[data-app]` e `[data-role]`
+aninhados também a preto.
 
 ## Rolagem
 

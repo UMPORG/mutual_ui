@@ -168,70 +168,76 @@
   --dica-ligacao: #a6dca4;
 }
 
-/* App identity: OKLCH hues at least 30° apart in light / 28° in dark (tests/tokens.test.ts):
-     Saúde 355 · Protocolos 29 · Simplex 69 · Monitorização 116 · Portal 149 ·
-     Assistente 187 · Validador QR 223 · Backoffice 264 · Eventos 294 · Comunicação 325,
-     Servidores e DNS = slate, Recursos Humanos = sepia (low chroma, outside the hue rule).
-  --app-accent ≥ 5.0:1 on white (light) / the light tone on dark; --app-marca = the tile behind the white glyph (light accent in both themes, ≥ 5.0:1 with white). */
-[data-app="backoffice"] { --app-accent: #1d4ed8; --app-accent-soft: #eef4ff; --app-accent-on-ink: #93b4fb; }
-[data-app="eventos"]    { --app-accent: #6c29cd; --app-accent-soft: #f3eefd; --app-accent-on-ink: #c0aeff; }
-[data-app="simplex"]    { --app-accent: #9c6100; --app-accent-soft: #fbf3e4; --app-accent-on-ink: #f2bf5e; }
-[data-app="qr"]         { --app-accent: #0e7490; --app-accent-soft: #e7f6fa; --app-accent-on-ink: #7fd3e6; }
-[data-app="saude"]      { --app-accent: #b8166e; --app-accent-soft: #fdeff6; --app-accent-on-ink: #f89dc5; }
+/* App identity: owner-approved colours, at least 5 apart in OKLab ΔE ×100 (lightness counts), light and dark (tests/tokens.test.ts).
+   --app-accent ≥ 5.0:1 on white (light) / the light tone on dark; --app-marca = top bar, tile and frame tint (light accent in both themes, ≥ 5.0:1 with white).
+   Carta Social keeps the brand's dark green as its dark accent. */
+[data-app="backoffice"] { --app-accent: #1e4fa8; --app-accent-soft: #edf4ff; --app-accent-on-ink: #99beff; }
+[data-app="eventos"]    { --app-accent: #7430b8; --app-accent-soft: #f6f1ff; --app-accent-on-ink: #d1b4ff; }
+[data-app="simplex"]    { --app-accent: #8f6700; --app-accent-soft: #fbf2e3; --app-accent-on-ink: #e1bf80; }
+[data-app="qr"]         { --app-accent: #4a6785; --app-accent-soft: #eef4fb; --app-accent-on-ink: #abc0d7; }
+[data-app="saude"]      { --app-accent: #15803d; --app-accent-soft: #eaf8ec; --app-accent-on-ink: #89e29d; }
 [data-app="dns"]        { --app-accent: #475569; --app-accent-soft: #f1f5f9; --app-accent-on-ink: #cbd5e1; }
 [data-app="monitor"]    { --app-accent: #6b7500; --app-accent-soft: #f6f7e4; --app-accent-on-ink: #d9dc6a; }
-[data-app="assistente"] { --app-accent: #0b7a72; --app-accent-soft: #e7f6f4; --app-accent-on-ink: #72dfcf; }
-[data-app="protocolos"] { --app-accent: #b93a2e; --app-accent-soft: #fdf0ee; --app-accent-on-ink: #fca99f; }
-[data-app="comunicacao"] { --app-accent: #94249d; --app-accent-soft: #fbeffb; --app-accent-on-ink: #e4a2ec; }
+[data-app="assistente"] { --app-accent: #00797a; --app-accent-soft: #e7f7f7; --app-accent-on-ink: #8cd3d3; }
+[data-app="protocolos"] { --app-accent: #b84a00; --app-accent-soft: #fff0ea; --app-accent-on-ink: #ffb595; }
+[data-app="comunicacao"] { --app-accent: #c9313f; --app-accent-soft: #ffefee; --app-accent-on-ink: #ffa09e; }
 [data-app="rh"]         { --app-accent: #735a48; --app-accent-soft: #f7f2ee; --app-accent-on-ink: #d6bda8; }
+[data-app="carta"]      { --app-accent: #14532d; --app-accent-soft: #ebf7ee; }
 [data-app="portal"],
-[data-app="carta"],
 [data-app="cartao"]     { --app-accent: var(--brand); }
 
-.dark[data-app="backoffice"], .dark [data-app="backoffice"] { --app-accent: #93b4fb; --app-accent-soft: #172544; }
-.dark[data-app="eventos"],    .dark [data-app="eventos"]    { --app-accent: #c0aeff; --app-accent-soft: #241d44; }
-.dark[data-app="simplex"],    .dark [data-app="simplex"]    { --app-accent: #f2bf5e; --app-accent-soft: #352a10; }
-.dark[data-app="qr"],         .dark [data-app="qr"]         { --app-accent: #7fd3e6; --app-accent-soft: #0f2f38; }
-.dark[data-app="saude"],      .dark [data-app="saude"]      { --app-accent: #f89dc5; --app-accent-soft: #3a1429; }
+.dark[data-app="backoffice"], .dark [data-app="backoffice"] { --app-accent: #99beff; --app-accent-soft: #172641; }
+.dark[data-app="eventos"],    .dark [data-app="eventos"]    { --app-accent: #d1b4ff; --app-accent-soft: #2b1f3d; }
+.dark[data-app="simplex"],    .dark [data-app="simplex"]    { --app-accent: #e1bf80; --app-accent-soft: #31240a; }
+.dark[data-app="qr"],         .dark [data-app="qr"]         { --app-accent: #abc0d7; --app-accent-soft: #1e2732; }
+.dark[data-app="saude"],      .dark [data-app="saude"]      { --app-accent: #89e29d; --app-accent-soft: #0f2e18; }
 .dark[data-app="dns"],        .dark [data-app="dns"]        { --app-accent: #cbd5e1; --app-accent-soft: #1e2733; }
 .dark[data-app="monitor"],    .dark [data-app="monitor"]    { --app-accent: #d9dc6a; --app-accent-soft: #29290f; }
-.dark[data-app="assistente"], .dark [data-app="assistente"] { --app-accent: #72dfcf; --app-accent-soft: #0f2e2b; }
-.dark[data-app="protocolos"], .dark [data-app="protocolos"] { --app-accent: #fca99f; --app-accent-soft: #3a1712; }
-.dark[data-app="comunicacao"], .dark [data-app="comunicacao"] { --app-accent: #e4a2ec; --app-accent-soft: #2e1733; }
+.dark[data-app="assistente"], .dark [data-app="assistente"] { --app-accent: #8cd3d3; --app-accent-soft: #0e2c2c; }
+.dark[data-app="protocolos"], .dark [data-app="protocolos"] { --app-accent: #ffb595; --app-accent-soft: #3c1d0e; }
+.dark[data-app="comunicacao"], .dark [data-app="comunicacao"] { --app-accent: #ffa09e; --app-accent-soft: #3d1a1a; }
 .dark[data-app="rh"],         .dark [data-app="rh"]         { --app-accent: #d6bda8; --app-accent-soft: #2e251e; }
+.dark[data-app="carta"],      .dark [data-app="carta"]      { --app-accent: var(--brand); --app-accent-soft: var(--brand-soft); }
 
-/* The tile colour: the light accent in both themes (white glyph ≥ 5.0:1). */
+/* The app colour of the top bar and tile: the light accent in both themes (white ≥ 5.0:1). */
 :root { --app-marca: var(--brand); }
-[data-app="backoffice"] { --app-marca: #1d4ed8; }
-[data-app="eventos"]    { --app-marca: #6c29cd; }
-[data-app="simplex"]    { --app-marca: #9c6100; }
-[data-app="qr"]         { --app-marca: #0e7490; }
-[data-app="saude"]      { --app-marca: #b8166e; }
+[data-app="backoffice"] { --app-marca: #1e4fa8; }
+[data-app="eventos"]    { --app-marca: #7430b8; }
+[data-app="simplex"]    { --app-marca: #8f6700; }
+[data-app="qr"]         { --app-marca: #4a6785; }
+[data-app="saude"]      { --app-marca: #15803d; }
 [data-app="dns"]        { --app-marca: #475569; }
 [data-app="monitor"]    { --app-marca: #6b7500; }
-[data-app="assistente"] { --app-marca: #0b7a72; }
-[data-app="protocolos"] { --app-marca: #b93a2e; }
-[data-app="comunicacao"] { --app-marca: #94249d; }
+[data-app="assistente"] { --app-marca: #00797a; }
+[data-app="protocolos"] { --app-marca: #b84a00; }
+[data-app="comunicacao"] { --app-marca: #c9313f; }
 [data-app="rh"]         { --app-marca: #735a48; }
+[data-app="carta"]      { --app-marca: #14532d; }
 [data-app="portal"],
-[data-app="carta"],
 [data-app="cartao"]     { --app-marca: #1f6f36; }
 
-/* Frame (shell G): top bar and navigation share ONE surface, neutral grey + 9% of the app colour; current page pill 20% (24% dark), hover 14%.
-   The search field is NOT tinted: neutral input surface with border ≥ 3:1 against the bar. tests/tokens.test.ts measures every pair in every app, light and dark. */
+/* Frame (shell G). Top bar (--barra-*): solid app colour, white text, the same in light and dark. Side menu and frame around the content
+   (--moldura*): the app colour mixed over white (14%, hover 21%, current page 28%) or over #141414 in dark (22 / 36 / 50%).
+   The search field is NOT tinted: neutral input surface; its edge is ≥ 3:1 against what it sits on. tests/tokens.test.ts measures every pair in every app, light and dark. */
 :root {
-  --moldura-base: #f2f2f2;
-  --moldura-mistura: 9%;
-  --moldura-hover-mistura: 14%;
-  --moldura-selecao-mistura: 20%;
+  --moldura-base: #ffffff;
+  --moldura-mistura: 14%;
+  --moldura-hover-mistura: 21%;
+  --moldura-selecao-mistura: 28%;
+  /* Edge of the search field inside the top bar. */
+  --barra-procura-borda: #ffffff;
   --camada: #ffffff;
   /* Search field of the top bar: = --card, border 3.5:1 on every tinted bar. */
   --procura-fundo: #ffffff;
   --procura-borda: #707070;
 }
 .dark {
-  --moldura-base: #1a1a1a;
-  --moldura-selecao-mistura: 24%;
+  --moldura-base: #141414;
+  --moldura-mistura: 22%;
+  --moldura-hover-mistura: 36%;
+  --moldura-selecao-mistura: 50%;
+  --moldura-icone-ativo: #ffffff;
+  --barra-procura-borda: #d4d4d4;
   --camada: #141414;
   --procura-fundo: #1c1c1c;
   --procura-borda: #8a8a8a;
@@ -240,18 +246,39 @@
 /* Declared on :root AND every [data-app], so nested app contexts (Portal tiles, the showcase) recompute with their own colours. */
 :root,
 [data-app] {
-  --moldura: color-mix(in srgb, var(--app-accent) var(--moldura-mistura), var(--moldura-base));
-  --moldura-hover: color-mix(in srgb, var(--app-accent) var(--moldura-hover-mistura), var(--moldura-base));
-  --moldura-selecao: color-mix(in srgb, var(--app-accent) var(--moldura-selecao-mistura), var(--moldura-base));
+  --moldura: color-mix(in srgb, var(--app-marca) var(--moldura-mistura), var(--moldura-base));
+  --moldura-hover: color-mix(in srgb, var(--app-marca) var(--moldura-hover-mistura), var(--moldura-base));
+  --moldura-selecao: color-mix(in srgb, var(--app-marca) var(--moldura-selecao-mistura), var(--moldura-base));
+  /* Top bar. [data-app="portal"] may override any of these (--barra-fundo may be a gradient; --barra-cor is its solid stand-in).
+     The --barra-azulejo pair is the inverted app tile and avatar: white with the app colour on it. */
+  --barra-cor: var(--app-marca);
+  --barra-fundo: var(--barra-cor);
+  --barra-foreground: #ffffff;
+  --barra-muted-foreground: #ffffff;
+  --barra-hover: rgb(0 0 0 / 0.22);
+  --barra-anel: #ffffff;
+  --barra-azulejo: #ffffff;
+  --barra-azulejo-glifo: var(--app-marca);
   --moldura-foreground: var(--foreground);
   --moldura-muted-foreground: var(--muted-foreground);
   --moldura-selecao-foreground: var(--foreground);
-  /* The icon of the current page, inside the pill (≥ 3:1). */
-  --app-icone-ativo: var(--app-accent);
+  /* The icon of the current page, inside the pill (≥ 3:1): the app colour, white in dark. */
+  --app-icone-ativo: var(--moldura-icone-ativo, var(--app-marca));
   --sidebar-primary: var(--app-accent-on-ink);
   --sidebar-primary-foreground: var(--sidebar);
   --scroll-thumb-ink: color-mix(in srgb, var(--sidebar-muted-foreground) 55%, var(--sidebar));
   --scroll-thumb-ink-hover: color-mix(in srgb, var(--sidebar-muted-foreground) 80%, var(--sidebar));
+}
+
+/* Portal only (after the shared block, same specificity): petrol gradient bar, the same in light and dark (white 6.1:1 or more on every stop); --barra-cor is the solid stand-in (lightest stop).
+   Its page is plain: no tinted frame, neutral hover and current page. Alto contraste (css/preferencias.css) outranks all of this. */
+[data-app="portal"] {
+  --barra-cor: #40686e;
+  --barra-fundo: linear-gradient(90deg, #2a4148 0%, #2e4950 25%, #325259 50%, #385c63 75%, #40686e 100%);
+  --barra-azulejo-glifo: #2a4148;
+  --moldura: var(--camada);
+  --moldura-hover: var(--accent);
+  --moldura-selecao: var(--border);
 }
 
 [data-role="admin"] { --role-accent: #881337; --role-accent-foreground: #ffffff; }

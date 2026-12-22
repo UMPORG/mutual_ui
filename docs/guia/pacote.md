@@ -60,8 +60,8 @@ ref and regenerates its lockfile (`pnpm install`). No tag for docs-only changes.
 
 `MUTUAL_APPS` (`src/apps.ts`), `CAMINHOS` (`src/sso.ts`), `--app-accent` (light + dark),
 `--app-accent-soft`, `--app-marca` in `css/tokens.css`, glyph in `GLIFOS_APPS` + `COR_MARCA_APP`
-(`src/icones.ts`), then `pnpm icones`. `tests/tokens.test.ts` checks the contrast pairs and that app hues
-stay apart in OKLCH (≥ 30° light, ≥ 28° dark).
+(`src/icones.ts`), then `pnpm icones`. `tests/tokens.test.ts` checks the contrast pairs and that app colours
+stay apart (OKLab ΔE ×100 ≥ 5, light and dark).
 
 ## Favicons and home-screen icons
 

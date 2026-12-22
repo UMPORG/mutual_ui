@@ -19,6 +19,7 @@ import { LancadorApps, posicionarPopover } from "./app-switcher";
 import { appLigada, assistenteLigado, filtrarNavPorLancamento, nomeDaApp, nomeDaPlataforma, type AppNoEndereco, type Lancamento, type MutualAppId } from "./apps";
 import { ContextoLancamento } from "./lancamento-contexto";
 import { IconeApp } from "./icone-app";
+import { LogotipoPortal } from "./logo-portal";
 import { CAMINHOS } from "./sso";
 import { ajudaDaApp, hrefAtualDoMenu, iniciais } from "./shell-nav";
 import { cx } from "./cx";
@@ -449,11 +450,17 @@ export function AppShell({
 
   const identidade = (onClick?: () => void) => (
     <Link href={inicioHref} onClick={onClick} className="m-app-identidade">
-      <IconeApp app={app} tamanho={38} />
-      <span className="m-app-nomes">
-        {/* The space keeps «UMP Backoffice» (configured name + app) as the link's name. */}
-        <small>{nomeDaPlataforma(lanc)}</small> <strong>{nome}</strong>
-      </span>
+      {app === "portal" ? (
+        <LogotipoPortal />
+      ) : (
+        <>
+          <IconeApp app={app} tamanho={38} />
+          <span className="m-app-nomes">
+            {/* The space keeps «UMP Backoffice» (configured name + app) as the link's name. */}
+            <small>{nomeDaPlataforma(lanc)}</small> <strong>{nome}</strong>
+          </span>
+        </>
+      )}
     </Link>
   );
 

@@ -27,9 +27,13 @@ topic you need. **Public repo** `UMPORG/mutual_ui`: never commit secrets, creden
 
 - One brand: `--brand` `#1f6f36` = `--primary` (buttons, links, focus); neutrals, Geist, radius, shadows
   and status colours identical in every app. Content greys are pure neutral, never tinted.
-- App colour (`--app-accent`, from `data-app` on `<html>`) ONLY on the frame tint (`--moldura*`), app
-  tile, current page icon, current tab underline and Portal tile — never on buttons, links, focus, badges
-  or status. Every app is shown by its `IconeApp`, never a Lucide icon on a square.
+- App colour (`--app-marca`/`--app-accent`, from `data-app` on `<html>`) ONLY on the frame (solid top bar
+  `--barra-*` with white text and inverted tile; tinted side menu `--moldura*`), app tile, current page icon,
+  current tab underline and Portal tile — never on content buttons, links, focus, badges or status (the focus
+  ring on the bar is white). Every app is shown by its `IconeApp`, never a Lucide icon on a square.
+- The Portal (`app="portal"`) is the exception: petrol gradient bar with the «Portal Mutual» logo instead of tile
+  and name, bar words in capitals (CSS only), no tinted frame. Owner decision: that logo is the ONE place
+  «MUTUAL» may be visible; nowhere else, never in text.
 - Status = `success|warning|info|destructive` (+ `-soft`), always icon + words, never colour alone. No raw
   palette classes (`bg-green-100`…) or hex in apps.
 - Surfaces `m-btn m-btn-*`, `m-surface`, `m-float`, `m-field`, `m-canvas` (screens without the shell);

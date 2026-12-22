@@ -1,8 +1,10 @@
 import { test } from "vite-plus/test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import type { MutualAppId } from "../src/apps.ts";
+import { GLIFOS_APPS } from "../src/icones.ts";
 
-/** Shell G: frame = neutral grey mixed with 9% of the app colour, current page pill 20% (24% dark), hover 14%; the search field is untinted with a border ≥ 3:1 on the bar. Re-measure every pair in every app, light and dark (`color-mix(in srgb …)`), and keep app colours apart (OKLCH hue). */
+/** Shell G: top bar solid in the app colour with white text; side menu and frame in its tint (light: over white 14/21/28%; dark: over #141414 22/36/50%). Every pair is measured in every app, light, dark and Alto contraste, resolving the real CSS (var, color-mix in srgb), and app colours stay apart in OKLab. */
 
 const css = readFileSync(new URL("../css/tokens.css", import.meta.url), "utf8");
 
@@ -21,14 +23,21 @@ export function misturar(a: string, p: number, b: string): string {
   const [x, y] = [canais(a), canais(b)];
   return "#" + x.map((v, i) => Math.round((v * p + y[i]! * (1 - p)) * 255).toString(16).padStart(2, "0")).join("");
 }
-function matiz(hex: string): number {
+function oklab(hex: string): [number, number, number] {
   const [r, g, b] = canais(hex).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   const l = Math.cbrt(0.4122214708 * r! + 0.5363325363 * g! + 0.0514459929 * b!);
   const m = Math.cbrt(0.2119034982 * r! + 0.6806995451 * g! + 0.1073969566 * b!);
   const s = Math.cbrt(0.0883024619 * r! + 0.2817188376 * g! + 0.6299787005 * b!);
-  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  return ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360;
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+/** OKLab ΔE ×100: lightness counts, unlike a hue angle. */
+function distancia(a: string, b: string): number {
+  const [x, y] = [oklab(a), oklab(b)];
+  return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
 }
 
 function declaracoes(seletor: RegExp): Record<string, string> {
@@ -44,76 +53,167 @@ function declaracoes(seletor: RegExp): Record<string, string> {
 
 const raiz = declaracoes(/^:root$/);
 const escuroRaiz = declaracoes(/^\.dark$/);
-const APPS = ["portal", "backoffice", "eventos", "simplex", "qr", "saude", "dns", "monitor", "assistente", "protocolos", "comunicacao", "rh"];
-const pct = (t: Record<string, string>, k: string) => parseFloat(t[k]!) / 100;
+const APPS = ["portal", "backoffice", "eventos", "simplex", "qr", "saude", "dns", "monitor", "assistente", "protocolos", "comunicacao", "rh", "carta"];
+/** Apps whose glyph has a secondary shape (role `s`), drawn at 72% in the app colour on the white tile of the bar. */
+const COM_SECUNDARIO = APPS.filter((a) => GLIFOS_APPS[a as MutualAppId].some((f) => f.papel === "s"));
 
-function tema(app: string, escuro: boolean): Record<string, string> {
-  const claro = { ...raiz, ...declaracoes(new RegExp(`^\\[data-app="${app}"\\]`)) };
-  const t = escuro ? { ...claro, ...escuroRaiz, ...declaracoes(new RegExp(`^\\.dark\\[data-app="${app}"\\]`)) } : claro;
-  // Portal (and Cartão): the accent IS the brand (var(--brand)).
-  if (!t["--app-accent"] || app === "portal") t["--app-accent"] = t["--brand"]!;
-  if (!t["--app-marca"] || app === "portal") t["--app-marca"] = raiz["--brand"]!;
-  const cor = t["--app-accent"]!;
-  t["--moldura"] = misturar(cor, pct(t, "--moldura-mistura"), t["--moldura-base"]!);
-  t["--moldura-hover"] = misturar(cor, pct(t, "--moldura-hover-mistura"), t["--moldura-base"]!);
-  t["--moldura-selecao"] = misturar(cor, pct(t, "--moldura-selecao-mistura"), t["--moldura-base"]!);
-  return t;
+const prefs = readFileSync(new URL("../css/preferencias.css", import.meta.url), "utf8");
+type Tema = "claro" | "escuro" | "contraste" | "contraste escuro";
+
+/** Every custom property that reaches <html data-app="…">, in cascade order (source order, then specificity). */
+function propriedades(app: string, tema: Tema): Record<string, string> {
+  const escuro = tema.includes("escuro");
+  const alvos = new Map<string, number>([[":root", 1], ["[data-app]", 1], [`[data-app="${app}"]`, 1]]);
+  if (escuro) alvos.set(".dark", 1).set(`.dark[data-app="${app}"]`, 2);
+  if (tema.startsWith("contraste")) alvos.set("html.contraste", 3).set("html.contraste[data-app]", 4);
+  const regras: { peso: number; corpo: string }[] = [];
+  for (const folha of [css, prefs]) {
+    for (const m of folha.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const peso = Math.max(0, ...m[1]!.split(",").map((sel) => alvos.get(sel.trim()) ?? 0));
+      if (peso) regras.push({ peso, corpo: m[2]! });
+    }
+  }
+  const out: Record<string, string> = {};
+  for (const r of regras.sort((a, b) => a.peso - b.peso))
+    for (const d of r.corpo.matchAll(/(--[\w-]+):\s*([^;]+);/g)) out[d[1]!] = d[2]!.trim();
+  return out;
+}
+
+/** The hex a property computes to: var() (with fallback) and `color-mix(in srgb, A p%, B)`. */
+function cor(p: Record<string, string>, valor: string): string {
+  const v = valor.trim();
+  if (v.startsWith("#")) return v.toLowerCase();
+  const ref = v.match(/^var\((--[\w-]+)(?:,\s*(.+))?\)$/);
+  if (ref) return cor(p, p[ref[1]!] ?? ref[2]!);
+  const mistura = v.match(/^color-mix\(in srgb, (var\([^)]+\)) (var\([^)]+\)|\d+%), (var\([^)]+\))\)$/);
+  assert.ok(mistura, `colour not understood: ${v}`);
+  const pct = mistura[2]!.startsWith("var") ? p[mistura[2]!.slice(4, -1)]! : mistura[2]!;
+  return misturar(cor(p, mistura[1]!), parseFloat(pct) / 100, cor(p, mistura[3]!));
+}
+
+/** The bar hover is either a solid colour or a translucent black over the bar. */
+function barraHover(p: Record<string, string>, barra: string): string {
+  const v = p["--barra-hover"]!;
+  const alfa = v.match(/^rgb\(0 0 0 \/ ([\d.]+)\)$/)?.[1];
+  return alfa ? misturar("#000000", parseFloat(alfa), barra) : cor(p, v);
+}
+
+/** The colours the bar paints: its solid colour, or every stop of a gradient (the Portal) plus the solid stand-in. */
+function fundosDaBarra(p: Record<string, string>): string[] {
+  const v = p["--barra-fundo"]!;
+  if (!v.startsWith("linear-gradient")) return [cor(p, v)];
+  return [...v.match(/#[0-9a-f]{6}/g)!, cor(p, "var(--barra-cor)")];
+}
+
+type Par = [string, string, string, number];
+function verificar(pares: Par[]) {
+  for (const [nome, a, b, min] of pares) {
+    const r = contraste(a, b);
+    assert.ok(r >= min, `${nome} (${a} / ${b}): ${r.toFixed(2)} < ${min}`);
+  }
+}
+
+function paresDaBarra(app: string, p: Record<string, string>, textoMin: number): Par[] {
+  return fundosDaBarra(p).flatMap((barra) => paresSobre(app, p, textoMin, barra));
+}
+
+function paresSobre(app: string, p: Record<string, string>, textoMin: number, barra: string): Par[] {
+  const c = (n: string) => cor(p, `var(${n})`);
+  const hover = barraHover(p, barra);
+  const pares: Par[] = [
+    ["texto na barra", c("--barra-foreground"), barra, textoMin],
+    ["«UMP» na barra", c("--barra-muted-foreground"), barra, textoMin],
+    ["texto na barra, hover ou aberto", c("--barra-foreground"), hover, textoMin],
+    ["anel de foco na barra", c("--barra-anel"), barra, 3],
+    ["borda da procura sobre a barra", c("--barra-procura-borda"), barra, 3],
+    ["glifo no azulejo invertido e iniciais no avatar", c("--barra-azulejo-glifo"), c("--barra-azulejo"), 4.5],
+    ["azulejo sobre a barra", c("--barra-azulejo"), barra, 3],
+  ];
+  if (COM_SECUNDARIO.includes(app)) {
+    pares.push(["forma secundária no azulejo invertido", misturar(c("--barra-azulejo-glifo"), 0.72, c("--barra-azulejo")), c("--barra-azulejo"), 3]);
+  }
+  return pares;
 }
 
 for (const app of APPS) {
-  for (const escuro of [false, true]) {
-    const nomeTema = escuro ? "escuro" : "claro";
-    test(`${app} (${nomeTema}): the tinted frame of shell G keeps the contrast floor`, () => {
-      const t = tema(app, escuro);
-      const pares: [string, string, string, string, number][] = [];
+  for (const tema of ["claro", "escuro"] as const) {
+    test(`${app} (${tema}): the bar in the app colour and its tinted menu keep the contrast floor`, () => {
+      const p = propriedades(app, tema);
+      const c = (n: string) => cor(p, `var(${n})`);
+      const pares = paresDaBarra(app, p, 4.5);
       for (const sup of ["--moldura", "--moldura-hover", "--moldura-selecao"]) {
-        pares.push(["texto", t["--foreground"]!, sup, t[sup]!, 7]);
-        pares.push(["texto suave / títulos dos grupos", t["--muted-foreground"]!, sup, t[sup]!, 4.5]);
-        pares.push(["anel de foco", t["--ring"]!, sup, t[sup]!, 3]);
+        pares.push([`texto sobre ${sup}`, c("--moldura-foreground"), c(sup), 7]);
+        pares.push([`texto suave sobre ${sup}`, c("--moldura-muted-foreground"), c(sup), 4.5]);
+        pares.push([`anel de foco sobre ${sup}`, c("--ring"), c(sup), 3]);
       }
-      pares.push(["ícone da página atual", t["--app-accent"]!, "--moldura-selecao", t["--moldura-selecao"]!, 3]);
-      pares.push(["glifo branco no azulejo", "#ffffff", "--app-marca", t["--app-marca"]!, 4.5]);
-      pares.push(["traço do separador atual", t["--app-accent"]!, "--camada", t["--camada"]!, 3]);
-      pares.push(["texto na camada", t["--foreground"]!, "--camada", t["--camada"]!, 7]);
-      pares.push(["contador e iniciais do avatar", t["--camada"]!, "--foreground", t["--foreground"]!, 4.5]);
-      // The search field: neutral input surface, border visible on the
-      // tinted bar (and on its hover shade, which sits right next to it).
-      for (const sup of ["--moldura", "--moldura-hover"]) {
-        pares.push(["borda da procura", t["--procura-borda"]!, sup, t[sup]!, 3]);
-      }
-      pares.push(["borda da procura sobre o próprio campo", t["--procura-borda"]!, "--procura-fundo", t["--procura-fundo"]!, 3]);
-      pares.push(["texto escrito na procura", t["--foreground"]!, "--procura-fundo", t["--procura-fundo"]!, 7]);
-      pares.push(["sugestão e lupa da procura", t["--muted-foreground"]!, "--procura-fundo", t["--procura-fundo"]!, 4.5]);
-      pares.push(["anel de foco da procura", t["--ring"]!, "--procura-fundo", t["--procura-fundo"]!, 3]);
-      if (!escuro) pares.push(["cor da app como texto", t["--app-accent"]!, "--background", t["--background"]!, 4.5]);
-      else pares.push(["cor da app como texto", t["--app-accent"]!, "--card", t["--card"]!, 4.5]);
-      for (const [nome, a, sobre, b, min] of pares) {
-        const r = contraste(a, b);
-        assert.ok(r >= min, `${nome} sobre ${sobre} (${a} / ${b}): ${r.toFixed(2)} < ${min}`);
-      }
+      pares.push(["ícone da página atual", c("--app-icone-ativo"), c("--moldura-selecao"), 3]);
+      pares.push(["glifo branco no azulejo", "#ffffff", c("--app-marca"), 4.5]);
+      pares.push(["traço do separador atual", c("--app-accent"), c("--camada"), 3]);
+      pares.push(["texto na camada", c("--foreground"), c("--camada"), 7]);
+      pares.push(["contador", c("--camada"), c("--foreground"), 4.5]);
+      // The search field: neutral input surface; on phones it sits on the frame.
+      pares.push(["borda da procura sobre a moldura", c("--procura-borda"), c("--moldura"), 3]);
+      pares.push(["borda da procura sobre o próprio campo", c("--procura-borda"), c("--procura-fundo"), 3]);
+      pares.push(["texto escrito na procura", c("--foreground"), c("--procura-fundo"), 7]);
+      pares.push(["sugestão e lupa da procura", c("--muted-foreground"), c("--procura-fundo"), 4.5]);
+      pares.push(["anel de foco da procura", c("--ring-conteudo"), c("--procura-fundo"), 3]);
+      pares.push(["cor da app como texto", c("--app-accent"), tema === "claro" ? c("--background") : c("--card"), 4.5]);
+      verificar(pares);
+    });
+  }
+  for (const tema of ["contraste", "contraste escuro"] as const) {
+    test(`${app} (${tema}): the top bar is black on white at 7:1`, () => {
+      const p = propriedades(app, tema);
+      assert.equal(cor(p, "var(--barra-fundo)"), "#ffffff");
+      assert.equal(cor(p, "var(--barra-azulejo)"), "#000000");
+      verificar(paresDaBarra(app, p, 7).map(([n, a, b, min]) => [n, a, b, Math.max(7, min)] as Par));
     });
   }
 }
 
-test("the frame is 9% of the app colour, the content layer neutral", () => {
-  assert.equal(raiz["--moldura-mistura"], "9%");
-  for (const t of [raiz, { ...raiz, ...escuroRaiz }]) {
-    const c = t["--camada"]!;
+test("the frame is the app colour at 14/21/28% (22/36/50% in dark), the content layer neutral", () => {
+  for (const [tema, base, pcts] of [["claro", "#ffffff", [0.14, 0.21, 0.28]], ["escuro", "#141414", [0.22, 0.36, 0.5]]] as const) {
+    const p = propriedades("saude", tema);
+    ["--moldura", "--moldura-hover", "--moldura-selecao"].forEach((n, i) => {
+      assert.equal(cor(p, `var(${n})`), misturar("#15803d", pcts[i]!, base), `${tema} ${n}`);
+    });
+    const c = cor(p, "var(--camada)");
     assert.ok(c.slice(1, 3) === c.slice(3, 5) && c.slice(3, 5) === c.slice(5, 7), `--camada ${c} is not neutral`);
   }
 });
 
-/** Low-chroma apps sit outside the hue rule: DNS the slate (cool), Recursos Humanos the sepia (warm). */
-const POUCO_CROMA = ["dns", "rh"];
+const STOPS_PORTAL = ["#2a4148", "#2e4950", "#325259", "#385c63", "#40686e"];
 
-test("the app colours stay apart: ≥ 30° of OKLCH hue in light, ≥ 28° in dark (DNS and RH are low chroma)", () => {
-  for (const escuro of [false, true]) {
-    const lista = APPS.filter((a) => !POUCO_CROMA.includes(a)).map((a) => [a, matiz(tema(a, escuro)["--app-accent"]!)] as const);
+test("Portal: petrol gradient bar, the same in light and dark, with white text on every stop", () => {
+  for (const tema of ["claro", "escuro"] as const) {
+    const p = propriedades("portal", tema);
+    assert.equal(p["--barra-fundo"], `linear-gradient(90deg, ${STOPS_PORTAL.map((s, i) => `${s} ${i * 25}%`).join(", ")})`);
+    assert.deepEqual(fundosDaBarra(p), [...STOPS_PORTAL, "#40686e"]);
+    assert.equal(cor(p, "var(--barra-foreground)"), "#ffffff");
+    // The contrast of text, hover, focus ring and search edge at each stop is in the per-app test above (paresDaBarra).
+  }
+});
+
+test("Portal: no tinted frame (frame = content layer, neutral hover and current page); other apps keep theirs", () => {
+  const neutro = (h: string) => h.slice(1, 3) === h.slice(3, 5) && h.slice(3, 5) === h.slice(5, 7);
+  for (const tema of ["claro", "escuro"] as const) {
+    const p = propriedades("portal", tema);
+    assert.equal(cor(p, "var(--moldura)"), cor(p, "var(--camada)"), tema);
+    for (const n of ["--moldura", "--moldura-hover", "--moldura-selecao"]) assert.ok(neutro(cor(p, `var(${n})`)), `${tema} ${n}`);
+    const outra = propriedades("backoffice", tema);
+    assert.ok(!neutro(cor(outra, "var(--moldura)")));
+    assert.equal(outra["--barra-fundo"], "var(--barra-cor)");
+  }
+});
+
+test("the app colours stay apart: ≥ 5 in OKLab ΔE ×100, light and dark", () => {
+  for (const tema of ["claro", "escuro"] as const) {
+    // In dark, Carta Social keeps the brand's green: it is the Portal's colour.
+    const lista = APPS.filter((a) => tema === "claro" || a !== "carta").map((a) => [a, cor(propriedades(a, tema), "var(--app-accent)")] as const);
     for (let i = 0; i < lista.length; i++)
       for (let j = i + 1; j < lista.length; j++) {
-        const d = Math.abs(lista[i]![1] - lista[j]![1]);
-        const dist = Math.min(d, 360 - d);
-        assert.ok(dist >= (escuro ? 28 : 30), `${lista[i]![0]} / ${lista[j]![0]} (${escuro ? "escuro" : "claro"}): ${dist.toFixed(0)}°`);
+        const d = distancia(lista[i]![1], lista[j]![1]);
+        assert.ok(d >= 5, `${lista[i]![0]} / ${lista[j]![0]} (${tema}): ${d.toFixed(1)}`);
       }
   }
 });

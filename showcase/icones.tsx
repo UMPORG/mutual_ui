@@ -139,7 +139,7 @@ export function PaginaIcones() {
       <Seccao id="s-barra" titulo="Barra de topo" descricao="O mosaico da app e o botão de nove pontos (abra-o: setas, Enter, Esc).">
         <div className="overflow-hidden rounded-xl border border-border">
           <div data-app="eventos" className="m-app" style={{ height: "auto" }}>
-            <header className="m-app-barra bg-moldura">
+            <header className="m-app-barra">
               <a href="#" className="m-app-identidade">
                 <IconeApp app="eventos" tamanho={38} />
                 <span className="m-app-nomes">

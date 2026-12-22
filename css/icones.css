@@ -37,6 +37,16 @@
 .m-glifo-app .m-ic-cheio { fill: var(--ic-c); }
 .m-glifo-app .m-ic-traco { fill: none; stroke: var(--ic-c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Inverted tile in the top bar: white base, glyph (and secondary shapes) in the app colour; cut-outs stay the base colour. */
+@media not (forced-colors: active) {
+  .m-app-barra .m-app-identidade .m-icone-app {
+    --ic-base: var(--barra-azulejo);
+    --ic-p: var(--barra-azulejo-glifo);
+    --ic-r: var(--barra-azulejo-glifo);
+    --ic-s: color-mix(in srgb, var(--barra-azulejo-glifo) 72%, transparent);
+  }
+}
+
 @media (forced-colors: active) {
   .m-icone-app { forced-color-adjust: none; }
   .m-icone-app {
@@ -55,6 +65,8 @@
 .m-waffle svg { width: 1.25rem !important; height: 1.25rem !important; }
 .m-waffle[aria-expanded="true"],
 .m-waffle:has(+ :popover-open) { background: var(--moldura-selecao) !important; }
+.m-app-barra .m-waffle[aria-expanded="true"],
+.m-app-barra .m-waffle:has(+ :popover-open) { background: var(--barra-hover) !important; }
 .m-waffle-dica {
   position: absolute;
   top: calc(100% + 0.375rem);

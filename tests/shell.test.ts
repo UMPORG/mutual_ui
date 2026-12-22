@@ -1,6 +1,9 @@
 import { test } from "vite-plus/test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AppShell } from "../src/shell.tsx";
 import { ajudaDaApp, hrefAtivo, hrefAtualDoMenu, iniciais } from "../src/shell-nav.ts";
 
 test("hrefAtivo: the longest matching entry wins; tabs keep their page current", () => {
@@ -135,4 +138,46 @@ test("ProcuraApp: always handled client-side (onProcurar), the GET action is onl
   const { ProcuraApp } = await import("../src/shell.tsx");
   const html = renderToStaticMarkup(createElement(ProcuraApp, { rotulo: "Procurar", action: "/dns/", onProcurar: () => {} }));
   assert.match(html, /^<form role="search"[^>]* action="\/dns\/" method="get"/);
+});
+
+test("the Portal's identity is the «Portal Mutual» logo; every other app keeps its tile and name", () => {
+  const barra = (app: "portal" | "backoffice") =>
+    renderToStaticMarkup(createElement(AppShell, { app, caminhoAtual: "/", children: "x" })).match(/<a[^>]*class="m-app-identidade">(.*?)<\/a>/)![1]!;
+  const portal = barra("portal");
+  assert.match(portal, /^<svg class="m-logo-portal"[^>]*role="img" aria-label="Portal Mutual"/);
+  assert.match(portal, /<svg class="m-logo-portal-empilhado"[^>]*fill="currentColor" role="img" aria-label="Portal Mutual"/);
+  assert.match(portal, /fill="currentColor"/);
+  assert.doesNotMatch(portal, /m-icone-app|m-app-nomes|#fff|url\(|Gradient/);
+  const outra = barra("backoffice");
+  assert.match(outra, /m-icone-app/);
+  assert.match(outra, /<small>UMP<\/small> <strong>Backoffice<\/strong>/);
+  assert.doesNotMatch(outra, /m-logo-portal|Mutual/);
+});
+
+test("Portal logo: horizontal from 48rem, stacked below, one of them hidden by CSS", () => {
+  const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
+  assert.match(shell, /\.m-logo-portal-empilhado \{ display: none;[^}]*height: 3rem; \}/);
+  assert.match(shell, /@media \(max-width: 47\.99rem\) \{\s*\.m-logo-portal \{ display: none; \}\s*\.m-logo-portal-empilhado \{ display: block; \}/);
+});
+
+test("narrow bar (below 64rem): the identity shrinks before the controls wrap, never on desktop", () => {
+  const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
+  const estreito = shell.match(/@media \(max-width: 63\.99rem\) \{([\s\S]*?)\n  \}/)![1]!;
+  assert.match(estreito, /\.m-app-barra \{ flex-wrap: wrap; justify-content: flex-end; gap: 0; \}/);
+  assert.match(estreito, /\.m-app-identidade \{\s*flex: 1000 1 8\.5rem;\s*max-width: max-content;/);
+  assert.match(estreito, /\.m-app-nomes small \{\s*contain: inline-size;[^}]*text-overflow: ellipsis;/);
+  // Phones: a smaller basis keeps every button on one line at 320px.
+  assert.match(shell, /@media \(max-width: 47\.99rem\) \{[^@]*\.m-app-identidade \{ flex-basis: 5\.75rem; \}/);
+});
+
+test("search field focus stays visible where box-shadow is off (Alto contraste, forced colours)", () => {
+  const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
+  assert.match(shell, /html\.contraste \.m-procura:focus-within \{ outline: 3px solid #000000; outline-offset: 2px; \}/);
+  assert.match(shell, /forced-colors: active\) \{[\s\S]*?\.m-procura:focus-within \{ outline: 3px solid Highlight;/);
+});
+
+test("Portal bar words are capitals by CSS only, and the phone search row has room above and below", () => {
+  const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
+  assert.match(shell, /\[data-shell-app="portal"\] \.m-app-barra \.m-barra-util \{ text-transform: uppercase;/);
+  assert.match(shell, /\.m-app-procura-telefone \{ padding: 0\.5rem; \}/);
 });

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   AppShell,
+  IconeApp,
   PageHeader,
   PontoCarregamento,
   ProcuraApp,
@@ -26,7 +27,7 @@ import {
   type MutualAppId,
 } from "../src/index.ts";
 
-/** `?pagina=shells&app=<id>`: that app's full AppShell; `&vista=todas`: every app side by side (one iframe each, in the chosen theme). */
+/** `?pagina=shells&app=<id>` (`&assistente=0`, `&procura=0`): that app's full AppShell;`&vista=todas`: every app side by side (one iframe each, in the chosen theme). */
 
 const TODAS: MutualAppId[] = ["portal", "backoffice", "eventos", "simplex", "saude", "qr", "dns", "assistente", "protocolos", "monitor", "comunicacao", "rh"];
 
@@ -161,6 +162,23 @@ function Conteudo({ nome }: { nome: string }) {
   );
 }
 
+/** The Portal's launcher page: plain background, and tiles with their own `data-app` inside the Portal's. */
+function ConteudoPortal() {
+  return (
+    <div className="m-pagina">
+      <PageHeader title="Bom dia, Administração" description="Escolha a aplicação com que quer trabalhar." />
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {TODAS.filter((a) => a !== "portal").map((a) => (
+          <li key={a} data-app={a} className="m-surface flex items-center gap-3 p-4">
+            <IconeApp app={a} tamanho={44} />
+            <strong>{nomeDaApp(a)}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function PaginaShells() {
   const q = new URLSearchParams(location.search);
   if (q.get("vista") === "todas") {
@@ -198,11 +216,13 @@ export function PaginaShells() {
             }
       }
       navegacao={semNav ? undefined : app === "backoffice" ? NAV_BACKOFFICE : NAV_SIMPLES}
-      procura={app === "qr" ? undefined : <ProcuraApp rotulo={`Procurar em ${nome}`} onProcurar={() => undefined} />}
+      procura={app === "qr" || q.get("procura") === "0" ? undefined : <ProcuraApp rotulo={`Procurar em ${nome}`} onProcurar={() => undefined} />}
       IndicadorLigacao={new URLSearchParams(location.search).get("pendente") === "1" ? PendenteShowcase : undefined}
       inicioHref="#"
+      // The whole bar, assistant button too (no chat in this page); `&assistente=0` / `&procura=0` show a shorter bar.
+      assistente={q.get("assistente") === "0" ? undefined : <></>}
     >
-      <Conteudo nome={nome} />
+      {app === "portal" ? <ConteudoPortal /> : <Conteudo nome={nome} />}
     </AppShell>
   );
 }
