@@ -224,8 +224,9 @@
   /* Portal: the logo takes the identity's place (css/tokens.css gives the petrol bar). Logo and search shrink;
      if even then they do not fit (large text), the controls wrap instead of scrolling sideways. */
   .m-logo-portal { display: block; width: 16.85rem; min-width: 0; max-width: 100%; height: auto; }
-  /* Stacked logo, phones only: display:none also takes the other one out of the accessible name. */
-  .m-logo-portal-empilhado { display: none; flex: none; width: auto; height: 3rem; }
+  /* Stacked logo, phones only: display:none also takes the other one out of the accessible name.
+     Same fixed size as the app tile (`IconeApp tamanho={38}`): it does not grow with the text size. */
+  .m-logo-portal-empilhado { display: none; flex: none; width: auto; height: 38px; }
   .m-app[data-shell-app="portal"] .m-app-barra { flex-wrap: wrap; justify-content: flex-end; }
   .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade { flex: 1000 1 7.5rem; max-width: 18rem; }
   .m-app[data-shell-app="portal"] .m-app-procura-centro { flex: 1000 1 12rem; }
@@ -233,8 +234,8 @@
     .m-logo-portal { display: none; }
     .m-logo-portal-empilhado { display: block; }
     .m-app[data-shell-app="portal"] .m-app-barra { gap: 0; padding-inline: 0.125rem; }
-    /* No block padding: the 48px logo keeps the bar at 56px. */
-    .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade { flex: 1000 0 auto; max-width: max-content; padding: 0 0.125rem; }
+    /* 7px + the bar's 2px: the logo sits 9px from the left edge, the same as above and below in the 56px bar. */
+    .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade { flex: 1000 0 auto; max-width: max-content; padding: 0 7px; }
   }
 
   .m-app-corpo { display: flex; flex: 1; min-height: 0; }

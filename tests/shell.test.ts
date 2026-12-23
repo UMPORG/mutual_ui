@@ -156,7 +156,7 @@ test("the Portal's identity is the «Portal Mutual» logo; every other app keeps
 
 test("Portal logo: horizontal from 48rem, stacked below, one of them hidden by CSS", () => {
   const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
-  assert.match(shell, /\.m-logo-portal-empilhado \{ display: none;[^}]*height: 3rem; \}/);
+  assert.match(shell, /\.m-logo-portal-empilhado \{ display: none;[^}]*height: 38px; \}/);
   assert.match(shell, /@media \(max-width: 47\.99rem\) \{\s*\.m-logo-portal \{ display: none; \}\s*\.m-logo-portal-empilhado \{ display: block; \}/);
 });
 
