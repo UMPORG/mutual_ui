@@ -240,7 +240,9 @@
     .m-logo-portal-empilhado { display: block; }
     .m-app[data-shell-app="portal"] .m-app-barra { gap: 0; padding-inline: 0.125rem; }
     /* 7px + the bar's 2px: the logo sits 9px from the left edge, the same as above and below in the 56px bar. */
-    .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade { flex: 1000 0 auto; max-width: max-content; padding: 0 7px; }
+    .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade { flex: 1000 0 auto; max-width: max-content; padding: 0 7px; border-radius: 0.5rem; }
+    /* The link is 2px from the edge, so the usual outer ring would be cut: it goes mostly inside, 1px clear of the drawing. */
+    .m-app[data-shell-app="portal"] .m-app-barra .m-app-identidade:focus-visible { outline-offset: -2px; }
   }
 
   .m-app-corpo { display: flex; flex: 1; min-height: 0; }
