@@ -35,9 +35,10 @@ for (const app of Object.keys(COR_MARCA_APP)) {
   const dir = join(OUT, app);
   mkdirSync(dir, { recursive: true });
   const folha = svgIconeApp(app);
+  const separador = svgIconeApp(app, { pequeno: true }); // browser tab: icon.svg, favicon.ico, 16 and 32
   const cheio = svgIconeApp(app, { mascaravel: true });
-  writeFileSync(join(dir, "icon.svg"), folha + "\n");
-  const p16 = await png(folha, 16), p32 = await png(folha, 32), p48 = await png(folha, 48);
+  writeFileSync(join(dir, "icon.svg"), separador + "\n");
+  const p16 = await png(separador, 16), p32 = await png(separador, 32), p48 = await png(separador, 48);
   writeFileSync(join(dir, "icone-16.png"), p16);
   writeFileSync(join(dir, "icone-32.png"), p32);
   writeFileSync(join(dir, "favicon.ico"), ico([[16, p16], [32, p32], [48, p48]]));

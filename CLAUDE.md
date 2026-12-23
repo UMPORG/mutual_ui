@@ -32,8 +32,9 @@ topic you need. **Public repo** `UMPORG/mutual_ui`: never commit secrets, creden
   current tab underline and Portal tile — never on content buttons, links, focus, badges or status (the focus
   ring on the bar is white). Every app is shown by its `IconeApp`, never a Lucide icon on a square.
 - The Portal (`app="portal"`) is the exception: petrol gradient bar with the «Portal Mutual» logo instead of tile
-  and name, bar words in capitals (CSS only), no tinted frame. Owner decision: that logo is the ONE place
-  «MUTUAL» may be visible; nowhere else, never in text.
+  and name, bar words in capitals (CSS only), no tinted frame. Its app icon is that logo on petrol `#2a4148` (only the
+  «P» in the browser tab). Owner decision: «MUTUAL» may be visible in that bar logo and in that app icon, nowhere else,
+  never in text.
 - Status = `success|warning|info|destructive` (+ `-soft`), always icon + words, never colour alone. No raw
   palette classes (`bg-green-100`…) or hex in apps.
 - Surfaces `m-btn m-btn-*`, `m-surface`, `m-float`, `m-field`, `m-canvas` (screens without the shell);

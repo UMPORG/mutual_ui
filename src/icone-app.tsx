@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { nomeDaApp, type MutualAppId } from "./apps";
-import { BASE_ICONE, GLIFOS_APPS, type FormaGlifo } from "./icones";
+import { BASE_ICONE, GLIFOS_APPS, GLIFOS_PEQUENOS, type FormaGlifo } from "./icones";
 import { cx } from "./cx";
 
 function Forma({ f }: { f: FormaGlifo }) {
   const papel = `m-ic-${f.papel ?? "p"}`;
   if (f.t === "circulo") return <circle cx={f.x} cy={f.y} r={f.r} className={cx(papel, f.traco ? "m-ic-traco" : "m-ic-cheio")} />;
-  if (f.t === "cheio") return <path d={f.d} className={cx(papel, "m-ic-cheio")} />;
+  if (f.t === "cheio") return <path d={f.d} transform={f.transform} className={cx(papel, "m-ic-cheio")} />;
   // Inline style: the CSS width (2) would beat the presentation attribute.
   return <path d={f.d} className={cx(papel, "m-ic-traco")} style={f.w === undefined ? undefined : { strokeWidth: f.w }} />;
 }
@@ -59,7 +59,7 @@ export function GlifoApp({
   // The cut-outs (`k`, the base colour on the tile) become real holes here: a mask,
   // so they show whatever is behind the button in any theme.
   const mascara = `m-glifo-furos-${app}`; // the same mask for every instance of an app
-  const formas = GLIFOS_APPS[app];
+  const formas = GLIFOS_PEQUENOS[app] ?? GLIFOS_APPS[app]; // small by nature (buttons, titles)
   const furos = formas.filter((f) => f.papel === "k");
   return (
     <svg

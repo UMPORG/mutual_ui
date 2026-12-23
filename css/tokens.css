@@ -213,7 +213,7 @@
 [data-app="comunicacao"] { --app-marca: #c9313f; }
 [data-app="rh"]         { --app-marca: #735a48; }
 [data-app="carta"]      { --app-marca: #14532d; }
-[data-app="portal"],
+[data-app="portal"]     { --app-marca: #2a4148; }
 [data-app="cartao"]     { --app-marca: #1f6f36; }
 
 /* Frame (shell G). Top bar (--barra-*): solid app colour, white text, the same in light and dark. Side menu and frame around the content

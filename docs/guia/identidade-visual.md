@@ -37,7 +37,8 @@ ao Portal.
 
 | App | Claro (barra, azulejo e acento) | Escuro |
 | --- | --- | --- |
-| Portal, Cartão Digital | marca `#1f6f36` | `#7cc97a` |
+| Portal | azulejo `#2a4148` petróleo, acento `#1f6f36` | `#7cc97a` (azulejo igual) |
+| Cartão Digital | marca `#1f6f36` | `#7cc97a` |
 | Carta Social Mutualista | `#14532d` verde escuro | `#7cc97a` |
 | Backoffice | `#1e4fa8` azul | `#99beff` |
 | Eventos | `#7430b8` roxo | `#d1b4ff` |
@@ -68,9 +69,15 @@ neutros.
 **Portal** (`[data-app="portal"]`): barra com gradiente petróleo, igual no claro e
 no escuro (`#2a4148` 0 %, `#2e4950` 25 %, `#325259` 50 %, `#385c63` 75 %,
 `#40686e` 100 %; texto branco ≥ 6,1:1), com o logótipo «Portal Mutual» em vez
-do azulejo e do nome. É a única exceção em que «MUTUAL» fica visível (decisão do
-dono). A página é lisa: `--moldura` igual a `--camada`, hover e página atual
-neutros. O azulejo, o favicon e o mosaico do Portal não mudam.
+do azulejo e do nome. A página é lisa: `--moldura` igual a `--camada`, hover e página atual
+neutros.
+
+**Ícone do Portal** (decisão do dono): o logótipo «Portal Mutual» empilhado, a
+branco sobre `#2a4148` (10,8:1), no mosaico, no ícone do telemóvel e nos de 192
+e 512 px. No separador do navegador (`icon.svg`, `favicon.ico`, 16 e 32 px) e
+em `GlifoApp` aparece só o «P», porque as palavras não se leem. O desenho do
+designer não se altera: só tamanho e posição. «MUTUAL» pode estar visível no
+logótipo da barra do Portal e no ícone do Portal, e em mais lado nenhum.
 
 **Menu lateral e moldura do conteúdo** (`--moldura*`): cor da app a 14 % sobre
 branco (hover 21 %, página atual 28 %); no escuro, 22 % sobre `#141414` (36 % e
