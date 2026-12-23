@@ -13,7 +13,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o 
 - Novas cores para o Backoffice, Eventos, Simplex, Saúde, Assistente, Protocolos, Comunicação, Validador QR e Carta Social Mutualista. Monitorização, Servidores e DNS e Recursos Humanos mantêm a cor.
 - O ícone dos Protocolos passa a mostrar duas mãos dadas.
 - Ícones e favicons das aplicações regenerados. Cada aplicação deve copiar os seus ficheiros de ícone para a nova versão.
-- No Portal, a barra é petróleo, com o logótipo «Portal Mutual» no lugar do nome da plataforma e da aplicação. No telemóvel aparece a versão empilhada do logótipo. Os botões Assistente, Ajuda e Acessibilidade ficam em maiúsculas, e a página não tem moldura colorida.
+- No Portal, a barra é petróleo, com o logótipo «Portal Mutual» no lugar do nome da plataforma e da aplicação. No telemóvel aparece a versão empilhada do logótipo. Os botões Assistente, Ajuda e Acessibilidade ficam em maiúsculas e mantêm os ícones. No tablet e no computador, ficam só com texto quando o texto ampliado não deixa espaço para os ícones. A página não tem moldura colorida.
 
 ### Corrigido
 

@@ -181,3 +181,11 @@ test("Portal bar words are capitals by CSS only, and the phone search row has ro
   assert.match(shell, /\[data-shell-app="portal"\] \.m-app-barra \.m-barra-util \{ text-transform: uppercase;/);
   assert.match(shell, /\.m-app-procura-telefone \{ padding: 0\.5rem; \}/);
 });
+
+test("Portal bar icons: hidden only with enlarged text (150% from 48rem, 112% and 125% below 70rem)", () => {
+  const shell = readFileSync(new URL("../css/shell.css", import.meta.url), "utf8");
+  const escondidos = shell.match(/[^\n]*\.m-barra-util > svg \{ display: none; \}/g)!;
+  assert.equal(escondidos.length, 2);
+  assert.match(shell, /@media \(48rem <= width < 70rem\) \{\s*html:is\(\[data-texto="112"\], \[data-texto="125"\]\)[^\n]*> svg \{ display: none; \}/);
+  assert.match(shell, /@media \(min-width: 48rem\) \{\s*html\[data-texto="150"\][^\n]*> svg \{ display: none; \}/);
+});

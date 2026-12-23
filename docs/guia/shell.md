@@ -29,7 +29,7 @@ surface and text colour, or let it inherit the bar's white.
 
 Portal (`app="portal"`): petrol gradient bar (the same in light and dark), the «Portal Mutual» logo as the
 identity link (other apps keep tile + platform and app name), «Assistente», «Ajuda» and «Acessibilidade» in
-capitals without icons from 48rem (icons only below), and a plain page (`--moldura` = `--camada`). When the
+capitals with icons from 48rem (words only at 150% text, and at 112% or 125% below 70rem; icons only below 48rem), and a plain page (`--moldura` = `--camada`). When the
 controls do not fit (large text) the bar wraps to a second line.
 
 Props: `app`, `caminhoAtual` (`usePathname()`), `LinkComponent`, `disponiveis`, `conta` (`{ nome,
