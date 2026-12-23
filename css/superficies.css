@@ -243,6 +243,9 @@ html.contraste .m-field {
   border: 2px solid #000000;
   filter: none;
 }
+/* The box-shadow ring is off above and fields have no outline of their own: this is what shows the focus. */
+html.contraste .m-field:focus-visible,
+html.contraste .m-field:focus-within { outline: 3px solid #000000; outline-offset: 2px; }
 html.contraste .m-btn.m-btn-primary:not(.m-btn-ghost) { background: var(--brand); color: #ffffff; border-color: #000000; }
 html.contraste .m-btn.m-btn-destructive:not(.m-btn-ghost) { background: var(--destructive); color: #ffffff; border-color: #000000; }
 html.contraste .m-btn:not(.m-btn-ghost):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {

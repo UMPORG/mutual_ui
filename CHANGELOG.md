@@ -21,6 +21,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o 
 - Na barra do telemóvel, o perfil deixa de ficar cortado. O nome da aplicação encurta com reticências quando não cabe.
 - A linha da pesquisa no telemóvel tem a mesma margem em cima e em baixo.
 - No modo de alto contraste, o campo de pesquisa mostra o foco com um contorno preto.
+- No modo de alto contraste, os campos dos formulários mostram o foco com um contorno preto.
 
 ## [0.26.0] - 2026-12-18
 
