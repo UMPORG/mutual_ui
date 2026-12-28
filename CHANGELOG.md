@@ -6,6 +6,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o 
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-28
+
+### Adicionado
+
+- A barra de topo das aplicações mostra a tarefa em curso e quantas faltam concluir hoje, a quem usa os Recursos Humanos, com ligação para as tarefas. Atualiza-se sozinha, encurta em janelas estreitas e, no telemóvel, está no menu (no Portal, por baixo da barra). Quem preferir esconde o texto da tarefa nas Preferências dos Recursos Humanos.
+- O novo sub-caminho `@umporg/ui/foco` traz a ligação em tempo real dos Recursos Humanos, partilhada por todas as aplicações: só um separador por navegador fica ligado, e outro toma logo o seu lugar quando esse fecha.
+
 ## [0.26.0] - 2026-12-18
 
 ### Adicionado

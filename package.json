@@ -1,6 +1,6 @@
 {
   "name": "@umporg/ui",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "MUTU@L design system: tokens, brand, shell pieces, form controls, overlays, dates, cards, stats, charts, tables, conversation (assistant) components, decorative effects and SSO helpers shared by every MUTU@L app.",
   "license": "UNLICENSED",
   "type": "module",
@@ -32,6 +32,7 @@
     "./preencher": "./src/preencher.tsx",
     "./assistente": "./src/assistente-chat.tsx",
     "./markdown": "./src/markdown.tsx",
+    "./foco": "./src/foco.tsx",
     "./monitor": "./src/monitor.ts",
     "./monitor/react": "./src/monitor-react.tsx",
     "./css/index.css": "./css/index.css",
