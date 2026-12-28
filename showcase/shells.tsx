@@ -76,6 +76,27 @@ const LINHAS: [string, string, string, "info" | "neutral"][] = [
   ["Caracterização 2023", "1 set – 31 out 2023", "80 de 84", "neutral"],
 ];
 
+/** `&foco=escondido|contagem|tarefa|longo|nada|indisponivel`: what Recursos Humanos answers to the bar's widget (default: a task and 3 left). */
+const FOCOS: Record<string, { emCurso: { texto: string | null } | null; porConcluirHoje: number }> = {
+  omissao: { emCurso: { texto: "Rever a ata da reunião" }, porConcluirHoje: 3 },
+  escondido: { emCurso: { texto: null }, porConcluirHoje: 3 },
+  contagem: { emCurso: null, porConcluirHoje: 3 },
+  tarefa: { emCurso: { texto: "Rever a ata da reunião" }, porConcluirHoje: 0 },
+  longo: { emCurso: { texto: "Preparar os documentos da assembleia geral e enviar a convocatória às associações" }, porConcluirHoje: 12 },
+  nada: { emCurso: null, porConcluirHoje: 0 },
+};
+const pedirDeVerdade = window.fetch.bind(window);
+window.fetch = Object.assign(
+  (alvo: RequestInfo | URL, opcoes?: RequestInit) => {
+    const url = String(alvo instanceof Request ? alvo.url : alvo);
+    if (!url.startsWith("/rh/api/")) return pedirDeVerdade(alvo, opcoes);
+    const caso = FOCOS[new URLSearchParams(location.search).get("foco") ?? "omissao"];
+    if (!caso || !url.startsWith("/rh/api/foco")) return Promise.resolve(new Response(null, { status: caso ? 403 : 503 }));
+    return Promise.resolve(Response.json({ success: true, data: { ...caso, atrasadas: 0, contexto: "demonstracao" } }));
+  },
+  { preconnect: window.fetch.preconnect },
+);
+
 /** `&pendente=1`: every in-app entry shows the loading dot (in an app it comes from `useLinkStatus`). */
 function PendenteShowcase() {
   return <PontoCarregamento pendente />;

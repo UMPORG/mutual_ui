@@ -42,9 +42,25 @@ itself as a prop: the React Compiler rejects it).
 - The «Esconder o menu» choice is kept per app (`<app>.navegacao-recolhida`) and applied before first paint by
   `<PreferenciasScript />` (it reads `data-app` on `<html>`, so that value must be the `AppShell` `app`): a
   collapsed menu never shows for a frame.
-- Tour targets: `[data-shell="menu|navegacao|ajuda|acessibilidade|aplicacoes|conta|organizacao|sair|assistente"]`.
+- Tour targets: `[data-shell="menu|navegacao|ajuda|acessibilidade|aplicacoes|conta|organizacao|sair|assistente|tarefas"]`.
 - Exported pieces for special cases: `NavApp`, `MenuConta`, `hrefAtivo`, `hrefAtualDoMenu`, `iniciais`,
   `classeItemMenu`, `classeItemNav`, `posicionarPopover`.
+
+## Task in progress (Recursos Humanos)
+
+Automatic, nothing to wire: when `disponiveis` includes `rh`, the bar shows «Em curso: … · 3 por concluir» (due today
+plus late), a link to `/rh/tarefas`. Not in the RH app itself (it has its own bar).
+
+- It shortens with the window: whole text from 84rem, «3 por concluir» from 72rem, the number below or with text at 125% and more (at 150%, nothing below 84rem). Phones
+  find it in the drawer or, without a navigation (Portal), on its own line under the bar.
+- It is hidden, without a message, when nothing is in progress and nothing is left, and on any failure (no session, no
+  access, RH closed or down).
+- Read by the browser from `/rh/api/foco?para=widget` with the person's session: on each signal of the event stream, on
+  window focus and every 5 minutes, only in visible tabs. The person can hide the text (RH › Preferências): then the
+  answer does not carry it. Never report, store or send the text anywhere.
+- One tab per browser holds the event stream, shared by every app (`src/tempo-real.ts`; the RH app uses the same
+  `ligarTempoReal` from `@umporg/ui/foco`).
+- Showcase: `?pagina=shells&app=<id>&foco=escondido|contagem|tarefa|longo|nada|indisponivel`.
 
 ## Navigation rules
 

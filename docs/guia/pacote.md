@@ -44,6 +44,7 @@ sheets is not recommended (most are exported, but only `index.css` is supported;
 | `/icones` | `GLIFOS_APPS`, `COR_MARCA_APP`, `BASE_ICONE`, `svgIconeApp` | nothing |
 | `/sso` · `/apps` | `CAMINHOS`, `portalLoginUrl`, `safeReturnUrl`, `portalAfterLogoutUrl`, `urlAbsoluta`, `urlCartao` · `MUTUAL_APPS`, `APP_CARTAO`, `appsDisponiveis`, `nomeDaApp` | nothing |
 | `/cerebro` | `pedirAoCerebro`, `CerebroIndisponivel`, `TEMPO_LIMITE_CEREBRO_MS`, `PAGINA_INDISPONIVEL` | nothing |
+| `/foco` | `ligarTempoReal` (the RH event stream, one tab per browser), `FocoRh`, `useFocoRh`, `ligarFoco`; `AppShell` mounts the widget by itself ([shell.md](shell.md#task-in-progress-recursos-humanos)) | nothing |
 | `/consultas` | `criarQueryClient` (shared defaults: fresh for 60 s, no refetch on tab focus, one retry on network/5xx only, mutations never retried; keeps the app's `queryCache`/`mutationCache`), `repetirConsulta`, `estadoDoErro` | `@tanstack/react-query` |
 | `/seguranca` | `cabecalhosNext`, `comCsp`, `NONCE_CABECALHO` (plain JS + `.d.ts`) | nothing |
 | `/monitor` · `/monitor/react` | `reportarErro`, `criarOnRequestError`, request ids · `MonitorCliente`, `ErroReportado`, `FronteiraErro` | nothing · React |

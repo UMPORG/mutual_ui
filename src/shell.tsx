@@ -18,6 +18,7 @@ import { BotaoAssistente } from "./assistente";
 import { LancadorApps, posicionarPopover } from "./app-switcher";
 import { appLigada, assistenteLigado, filtrarNavPorLancamento, nomeDaApp, nomeDaPlataforma, type AppNoEndereco, type Lancamento, type MutualAppId } from "./apps";
 import { ContextoLancamento } from "./lancamento-contexto";
+import { FocoRh, useFocoRh } from "./foco";
 import { IconeApp } from "./icone-app";
 import { CAMINHOS } from "./sso";
 import { ajudaDaApp, hrefAtualDoMenu, iniciais } from "./shell-nav";
@@ -25,7 +26,7 @@ import { cx } from "./cx";
 
 export { hrefAtivo, hrefAtualDoMenu, iniciais } from "./shell-nav";
 
-/** Tour targets: `[data-shell="navegacao|ajuda|acessibilidade|aplicacoes|conta|organizacao|sair|menu|assistente"]`. */
+/** Tour targets: `[data-shell="navegacao|ajuda|acessibilidade|aplicacoes|conta|organizacao|sair|menu|assistente|tarefas"]`. */
 
 // Lucide icons (their props do not accept `undefined`, hence no `| undefined`).
 export type IconeShell = ComponentType<SVGProps<SVGSVGElement> & { size?: number | string; strokeWidth?: number | string }>;
@@ -388,6 +389,7 @@ export function AppShell({
   const assistenteAqui = assistenteLigado(lanc, app, caminhoAtual);
   const nav = navegacao && lanc ? filtrarNavPorLancamento(navegacao, lanc, app) : navegacao;
   const apps = disponiveis && lanc ? disponiveis.filter((a) => appLigada(lanc, a) && (a !== "qr" || appLigada(lanc, "eventos"))) : disponiveis;
+  const foco = useFocoRh(app !== "rh" && apps !== undefined && apps.includes("rh"));
   const temNav = nav !== undefined && nav.length > 0;
   const estadoLancamento = useMemo(
     () => ({ lancamento: lanc, app, caminho: caminhoAtual, assistente: assistenteAqui }),
@@ -512,8 +514,9 @@ export function AppShell({
           </button>
         ) : null}
         {barraExtra}
+        <FocoRh foco={foco} className="max-md:!hidden" />
         {comAssistente && <BotaoAssistente />}
-        {/* With a navigation, phones find Ajuda and Acessibilidade in the drawer;
+        {/* With a navigation, phones find the task in progress, Ajuda and Acessibilidade in the drawer;
             without one (Validador QR, Portal) they stay in the bar, icon only. */}
         <a
           href={ajuda}
@@ -530,6 +533,13 @@ export function AppShell({
         {conta && <MenuConta app={app} conta={conta} />}
       </header>
       {procura && procuraAberta ? <div className="m-app-procura-telefone lg:hidden">{procura}</div> : null}
+
+      {/* Phones without a navigation have no drawer and no room left in the bar. */}
+      {foco && !temNav && (
+        <div className="m-app-foco-telefone md:hidden">
+          <FocoRh foco={foco} completa />
+        </div>
+      )}
 
       <div className="m-app-corpo">
         {temNav && (
@@ -581,6 +591,7 @@ export function AppShell({
                   depois={depoisDaNavegacao}
                 />
                 <div className="m-gaveta-rodape">
+                  <FocoRh foco={foco} completa className="md:!hidden" />
                   <div className="m-gaveta-utilidades">
                     <a href={ajuda} className="m-barra-util">
                       <HelpCircle aria-hidden />

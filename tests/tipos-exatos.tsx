@@ -16,6 +16,7 @@ import type * as Monitor from "../src/monitor";
 import type * as Assistente from "../src/assistente-chat";
 import type * as AssistenteApi from "../src/assistente-api";
 import type * as MonitorReact from "../src/monitor-react";
+import type * as Foco from "../src/foco";
 import { buttonClasses } from "../src/basicos";
 import { Switch } from "../src/escolhas";
 
@@ -52,7 +53,8 @@ type Todas =
   | Falhas<typeof Monitor>
   | Falhas<typeof Assistente>
   | Falhas<typeof AssistenteApi>
-  | Falhas<typeof MonitorReact>;
+  | Falhas<typeof MonitorReact>
+  | Falhas<typeof Foco>;
 
 export const falhas: never = null as unknown as Todas;
 

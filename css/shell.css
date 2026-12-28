@@ -98,6 +98,29 @@
   .m-barra-util:hover { background: var(--moldura-hover); }
   .m-barra-util svg { width: 1.25rem; height: 1.25rem; color: var(--moldura-muted-foreground); flex: none; }
 
+  /* Task in progress (src/foco.tsx). In the bar: the number; from 72rem «3 por concluir»; from 84rem the task too. With
+     larger text (Acessibilidade) only the number: media queries do not see that size. */
+  .m-foco { min-width: 2.75rem; max-width: 24rem; }
+  .m-foco > span { overflow: hidden; text-overflow: ellipsis; }
+  .m-foco > .m-foco-conta { flex: none; }
+  .m-foco-longo,
+  .m-foco-medio { display: none; }
+  @media (min-width: 72rem) {
+    html:not([data-texto="125"], [data-texto="150"]) .m-foco-medio { display: inline; }
+    html:not([data-texto="125"], [data-texto="150"]) .m-foco-curto { display: none; }
+  }
+  @media (min-width: 84rem) {
+    html:not([data-texto="125"], [data-texto="150"]) .m-foco-longo { display: inline; }
+    html:not([data-texto="125"], [data-texto="150"]) .m-foco-medio { display: none; }
+  }
+  @media (max-width: 83.99rem) {
+    /* At 150% the bar has no room for one more item beside the search. */
+    html[data-texto="150"] .m-foco:not(.m-foco-inteira) { display: none; }
+  }
+  /* The drawer and the phone line: whole text, cut only at the edge. */
+  .m-foco-inteira { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .m-app-foco-telefone { display: flex; padding: 0 0.5rem 0.25rem; }
+
   .m-barra-botao:focus-visible,
   .m-barra-util:focus-visible,
   .m-app-identidade:focus-visible,
