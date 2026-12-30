@@ -1,0 +1,55 @@
+schema: 1
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+  manual: true
+  tag: { tags: [v*] }
+concurrency: { group: "${{ event.key }}", cancel_in_progress: true }
+paths: ["!**/*.md", "!docs", "!LICENSE"]
+jobs:
+  ci:
+    image: "node:24.21.0"
+    runs_on: { labels: [egress] }
+    resources: { cpu: 4, memory: "8GiB", disk: "20GiB" }
+    timeout: 15m
+    env:
+      HOME: /tmp
+      PATH: "/tmp/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      npm_config_cache: /cache/npm
+      pnpm_config_store_dir: /cache/pnpm
+      TZ: Europe/Lisbon
+    cache:
+      - name: npm
+        class: downloads
+        key: "npm-${{ hash_files('pnpm-lock.yaml', 'showcase/pnpm-lock.yaml') }}"
+        paths: [/cache/npm]
+      - name: pnpm
+        class: downloads
+        key: "pnpm-${{ hash_files('pnpm-lock.yaml', 'showcase/pnpm-lock.yaml') }}"
+        paths: [/cache/pnpm]
+    steps:
+      - id: tools
+        run: 'npm install --silent --global --prefix /tmp "pnpm@$(node -p ''require("./package.json").packageManager.split("@")[1].split("+")[0]'')" bun@1.4.4'
+      - { id: install, run: pnpm install --frozen-lockfile }
+      - { id: typecheck, run: pnpm typecheck }
+      - { id: test, run: pnpm test }
+      - { id: audit, run: pnpm audit }
+      - id: showcase
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+        workdir: showcase
+  segredos:
+    image: "ghcr.io/gitleaks/gitleaks:v8.30.1"
+    timeout: 10m
+    checkout: { history: full }
+    env:
+      BASE: "${{ event.base_sha }}"
+      BEFORE: "${{ event.previous_sha }}"
+    steps:
+      - id: scan
+        run: |
+          if [ -n "${BASE:-}" ]; then range="$BASE..$SENTINEL_SHA"
+          elif [ -n "${BEFORE:-}" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then range="$BEFORE..$SENTINEL_SHA"
+          else range="$SENTINEL_SHA"; fi
+          gitleaks git --redact --exit-code 0 --log-opts="$range" .
